@@ -339,7 +339,7 @@ func ruleChat(input string) string {
 	case strings.Contains(" "+q+" ", " thank you "):
 		return "Ani Litunl. You are welcome."
 	case q == "ani litunl":
-		return "Ani Litunl — Thank you. You are welcome."
+		return "Aani Litunl — Thank you. You are welcome."
 	case q == "hello" || q == "hi" || q == "hey":
 		return "Adoon. Hello. Ni bi men?"
 	case q == "adoon" || strings.Contains(q, "good morning"):
