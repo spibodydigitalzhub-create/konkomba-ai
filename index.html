@@ -404,7 +404,7 @@ section.view.sheet .page,section.view.sheet .panel{height:100%;min-height:0;widt
 </div>
 <div class="setcard"><h3>Status</h3><div class="statusline"><span class="dot" id="statusDot"></span><span id="statusText">Checking backend</span></div></div>
 <div class="setcard"><h3>Backend URL</h3>
-<p>Leave empty when this page is served by the same Vercel deploy as the Go API. If the page is hosted elsewhere, paste the Vercel backend URL, for example https://konkomba-ai.vercel.app. Never paste an API key here. Sign-in always uses this site's own Go account backend, so accounts work on the Vercel site itself.</p>
+<p>Leave empty when this page is served by the same Vercel deploy as the Go API. If the page is hosted elsewhere, paste the Vercel backend URL, for example https://konkomba-ai-gbvu.vercel.app. Never paste an API key here. Sign-in always uses this site's own Go account backend, so accounts work on the Vercel site itself.</p>
 <input type="url" id="backendInput" aria-label="Backend URL" placeholder="https://your-project.vercel.app">
 <div class="rowbtns">
 <button class="btn" id="backendSave" type="button">Save and test</button>
@@ -749,8 +749,9 @@ const PHONETIC_WORDS={
 const PHONETIC_EXTRA={
 a:"ah",aa:"ah",aachal:"ah-chahl",aafuur:"ah-foor",aagban:"ah-gbahn","aagba\u014b":"ah-gbahn",aajapuan:"ah-jah-poo-ahn",aajikaar:"ah-jee-kahr",aamaal:"ah-mahl",aanaan:"ah-nahn",aanib:"ah-neeb",aanileekoo:"ah-nee-leh-koh",aanyoor:"ah-nyoor",aatign:"ah-teegn",aatunwanbir:"ah-toon-wahn-beer",aawiin:"ah-ween",aayaabil:"ah-yah-beel",abel:"ah-bel",abu:"ah-boo",ajua:"ah-joo-ah",ala:"ah-lah",amu:"ah-moo",anah:"ah-nah",aninkpen:"ah-neen-kpen",apu:"ah-poo",apuv:"ah-poov",asori:"ah-soh-ree",asun:"ah-soon",atii:"ah-tee",atuun:"ah-toon",ayah:"ah-yah",ayaja:"ah-yah-jah",ayil:"ah-yeel",ba:"bah",babilon:"bah-bee-lon","babilo\u014b":"bah-bee-lon",ban:"bahn",bei:"beh-ee",bem:"bem",bin:"been",binib:"bee-neeb",boin:"boin",bu:"boo",bui:"boo-ee",bor:"bor","b\u0254r":"bor",cha:"chah",chala:"chah-lah",chapiln:"chah-peel-n",da:"dah",dan:"dahn",dikpabil:"dee-kpah-beel",dilimbil:"dee-leem-beel",dimonfal:"dee-mon-fahl",din:"deen",ditafal:"dee-tah-fahl",doon:"doon",dulnyaa:"dool-nyah",ehn:"ehn",falaa:"fah-lah",fatiku:"fah-tee-koo",gaa:"gah",gaafara:"gah-fah-rah",gbaa:"gbah",gbi:"gbee",gen:"gen",gmam:"g-mahm",gman:"g-mahn",gna:"gnah",gnaan:"gnahn",gnen:"g-nen",gnitakpal:"gnee-tahk-pahl",gnun:"g-noon",gor:"gor","g\u0254r":"gor",haali:"hah-lee",inimoon:"ee-nee-moon",inimuaan:"ee-nee-moo-ahn",ipaar:"ee-pahr",ipii:"ee-pee",ipiin:"ee-peen",ji:"jee",jin:"jeen",jo:"joh",joo:"joo",josef:"Joseph",jonn:"John","j\u0254nn":"John",kaa:"kah",kaal:"kahl",kam:"kahm",kan:"kahn",kanl:"kahn-l",ke:"keh",kee:"keh",ken:"ken",ki:"kee",kigban:"kee-gbahn","kigba\u014b":"kee-gbahn",kinimbogn:"kee-neem-bohgn",kinipaak:"kee-nee-pahk",kiyiik:"kee-yeek",koo:"koh",kpe:"kpeh",kpu:"kpoo",kristo:"krees-toh",kun:"koon",la:"lah",laafee:"lah-feh",lafee:"lah-feh",lein:"leh-een",li:"lee",lichakiti:"lee-chah-kee-tee",liganganl:"lee-gahn-gahn-l",ligongoln:"lee-gon-gol-n",lijol:"lee-jol",lik:"leek",likuul:"lee-kool",limofal:"lee-moh-fahl",limual:"lee-moo-ahl",lipuul:"lee-pool",litakpaal:"lee-tahk-pahl",lingal:"lee-ngahl","li\u014bal":"lee-ngahl",luk:"Luke",m:"mm",maa:"mah",main:"main",mak:"Mark",mari:"Mary",matiu:"mah-tee-oo",mbo:"mm-boh",mbooti:"mm-boh-tee","mb\u0254\u0254ti":"mm-boh-tee",mein:"main",mi:"mee",mm:"mm",mob:"mob",mok:"mok","m\u0254k":"mok",momok:"moh-mok","m\u0254m\u0254k":"moh-mok","n-kpakpaan":"n-kpah-kpahn","n-naa":"n-nah","n-nah":"n-nah","n-neen":"n-nehn","n-niin":"n-neen","n-ninpken":"n-neen-kpen","n-nyin":"n-nyeen","n-nyuin":"n-nyoo-een","n-yah":"n-yah","n-yaja":"n-yah-jah","n-yor":"n-yor",nban:"n-bahn",nbeel:"n-behl",nbel:"n-bel",nbin:"n-been",ndaan:"n-dahn",ndoo:"n-doo",ngaan:"n-gahn",ngee:"n-geh",ngem:"n-gem",ngna:"n-gnah",njo:"n-joh",njua:"n-joo-ah",nla:"n-lah",nmaal:"n-mahl",nmuanor:"n-moo-ah-nor",nmuen:"n-moo-en",nn:"nn",nsan:"n-sahn",ntakpopuan:"n-tahk-poh-poo-ahn",nteetsakpin:"n-teht-sahk-peen",ntii:"n-tee",nton:"n-ton","nt\u0254\u014b":"n-ton",nyaan:"nyahn",pa:"pah",paacham:"pah-chahm",pak:"pahk",piita:"pee-tah",pinn:"peen",ponn:"pon",pu:"poo",puur:"poor",pool:"Paul","p\u0254\u0254l":"Paul",saafii:"sah-fee",saanaan:"sah-nahn",salmaa:"sahl-mah",taa:"tah",ti:"tee",tibor:"tee-bor",tibonyaan:"tee-boh-nyahn","tib\u0254nyaan":"tee-boh-nyahn",tii:"tee",tiin:"teen",tijikaar:"tee-jee-kahr",timi:"tee-mee",timovnawen:"tee-mov-nah-wen",tite:"tee-teh",tubalee:"too-bah-leh",tulalee:"too-lah-leh",ubijabo:"oo-bee-jah-boh",ubonyindan:"oo-boh-nyeen-dahn",ubopoon:"oo-boh-poon","ubop\u0254\u0254n":"oo-boh-poon",ubor:"oo-bor",ubu:"oo-boo",udagov:"oo-dah-gov",udidiv:"oo-dee-deev",udin:"oo-deen",ufanyur:"oo-fah-nyoor",uja:"oo-jah",unii:"oo-nee",uninja:"oo-neen-jah",uninpu:"oo-neen-poo",uninyaan:"oo-nee-nyahn",unul:"oo-nool",upii:"oo-pee",upiibo:"oo-pee-boh",usen:"oo-sen",uwanmer:"oo-wahn-mer",uwumbor2:"oo-woom-bor","uwumb\u0254r":"oo-woom-bor",waadidiliib:"wah-dee-dee-leeb",yaab:"yahb",yaja:"yah-jah",yidaan:"yee-dahn",nga:"ngah","\u014ba":"ngah",ngaan2:"ngahn","\u014baan":"ngahn"};
 Object.assign(PHONETIC_WORDS,PHONETIC_EXTRA,{"n-ninpken":"n-neen-kpen",muk:"mook",bem:"bem",mob:"mob",joo:"joo",doon:"doon",mok:"mok"});
-Object.assign(PHONETIC_WORDS,{ngen:"en-gen",ngeen:"en-geen",ngem:"en-gem",ngangn:"en-gahng-en",tidagn:"tee-dahng",conpitaa:"kon-pee-tah",nkun:"en-koon",tilicha:"tee-lee-chah",joe:"joh",litunl:"lee-too-nul",likpakpaln:"leek-pahk-pahln",limobunl:"lee-moh-boo-nul",npiim:"en-peem",yinwu:"yeen-woo",soor:"sohr",njo:"en-joh",alaa:"ah-lah",nyu:"nyoo",ndaan:"en-dahn",nbon:"en-bon",nignun:"nee-gnoon",falaa:"fah-lah",u:"oo",sleep:"sleep",gman:"guh-mahn",gmam:"guh-mahm",gnun:"ngoon",gnen:"guh-nen",gna:"guh-nah",gnaan:"guh-nahn"});
+Object.assign(PHONETIC_WORDS,{"ŋiŋmu":"eng-ee-ng-moo","ŋmɔ":"eng-maw",abi:"ah-bee",emoji:"ee-moh-jee",ngen:"en-gen",ngeen:"en-geen",ngem:"en-gem",ngangn:"en-gahng-en",tidagn:"tee-dahng",conpitaa:"kon-pee-tah",nkun:"en-koon",tilicha:"tee-lee-chah",joe:"joh",litunl:"lee-too-nul",likpakpaln:"leek-pahk-pahln",limobunl:"lee-moh-boo-nul",npiim:"en-peem",yinwu:"yeen-woo",soor:"sohr",njo:"en-joh",alaa:"ah-lah",nyu:"nyoo",ndaan:"en-dahn",nbon:"en-bon",nignun:"nee-gnoon",falaa:"fah-lah",u:"oo",sleep:"sleep",gman:"guh-mahn",gmam:"guh-mahm",gnun:"ngoon",gnen:"guh-nen",gna:"guh-nah",gnaan:"guh-nahn"});
 const ENGLISH_WORDS=new Set(("to from in on as so up down off out over under again further once here there all any both each few more most other some such only own same than too very can will just should now a an the and or but if then else when while of at by for with about into through after over between out against during without before under around among i you he she it we they me him her us them my your his its our their mine yours this that these those am is are was were be been being have has had do does did will would shall should can could may might must not no yes please thank thanks welcome sorry hello hi good morning afternoon evening night fine how what where who why which name going school church god bless blessed merry christmas voice on off tap listen hear reply again choose one teach quiz correct step words word english konkomba tutor sleep sleeping asleep wake awake tired farm farming climb climbing tree trees hungry hunger drink drinking eating eat food water feeling feel feels better best dream dreams computer phone learn learning teach teaching lesson lessons speak speaking talk talking say says said tell tells ask asked answer question questions know knows think thinks want wants need needs like likes love loves come comes go goes went gone see sees look looks make makes take takes give gives get gets put keep keeps let lets help helps work works working build builds built start starts finish ready glad happy sad sick health body hand hands eye eyes head heart day days today tomorrow yesterday time year years people person man woman child children friend friends family mother father brother sister home house village town market money buy sell price morning read reading write writing book books language languages sentence sentences meaning means mean called call calls greet greeting greetings respect peace joy hope faith pray prayer bible verse verses king lord jesus christ spirit holy angel angels devil evil good bad new old big small great little many much more most other another same first last next every all any some none one two three four five six seven eight nine ten hundred thousand nice way share ready today really very also just now then there here back again still already always never often sometimes together alone well much less far near soon late early fast slow strong weak young old true truth right wrong sure course thing things place places life world earth heaven ground river mountain forest animal animals dog dogs goat goats sheep cow cows fish bird birds bread meat salt honey rain wind fire light dark darkness door doors wall walls road roads path paths journey travel return returns arrive arrives leave leaves enter enters sit sits stand stands walk walks run runs fall falls die dies death dead alive kill kills fight fights guard guards catch catches cover covers dry wet hot cold warm cool clean dirty black red green yellow white colour colors hair mouth nose ear ears blood bone bones tongue fever pain pains cry cries shout shouts quiet silence remember remembers forget forgets understand understands believe believes obey obeys seek seeks find finds lose loses win wins pay pays steal steals hide hides ride rides count counts wait waits stay stays near embrace embraces plant plants till tills draw draws water answer answers").split(" "));
+"funny many any money honey company family really happy ready sorry story every very pretty city party body study carry marry hurry worry angry hungry thirsty healthy wealthy empty plenty twenty thirty forty fifty sixty seventy eighty ninety hundred thousand million people little middle simple single double trouble problem question answer listen speak teacher student brother mother father sister daughter children village market morning evening afternoon yesterday tomorrow today tonight".split(" ").forEach(w=>ENGLISH_WORDS.add(w));
 const SHORT_LIKPAK={a:"ah",aa:"ah",u:"oo",bi:"bee",ni:"nee",ti:"tee",mi:"mee",si:"see",ki:"kee",li:"lee",pu:"poo",bu:"boo",da:"dah",ke:"keh",ba:"bah",jo:"joh",m:"em",n:"en"};
 function cleanRespelling(r){
  return String(r||"").toLowerCase().replace(/ɔ/g,"aw").replace(/ɛ/g,"eh").replace(/ŋ/g,"ng")
@@ -790,7 +791,7 @@ const SPEECH_PHRASES=[];
  }
  SPEECH_PHRASES.sort((a,b)=>b[0].length-a[0].length);}
 function syllableRespelling(low){
- let w=low.replace(/['’]/g,"").replace(/gn$/,"ng");
+ let w=low.replace(/['’]/g,"").replace(/ŋ/g,"ng").replace(/gn$/,"ng");
  if(!/[aeiouɔɛ]/.test(w)){
   if(w==="nn")return "en";if(w==="mm")return "em";
   return cleanRespelling(w.split("").join("-"))||w;
@@ -847,6 +848,16 @@ function phoneticWord(w,likpakContext){
  return low;}
 function phoneticSpeechText(t){
  let s=cleanSpeechText(t)
+  .replace(/\bdon't\b/gi,"do not").replace(/\bcan't\b/gi,"cannot").replace(/\bwon't\b/gi,"will not")
+  .replace(/\bit's\b/gi,"it is").replace(/\blet's\b/gi,"let us").replace(/\bi'm\b/gi,"I am")
+  .replace(/\byou're\b/gi,"you are").replace(/\bwe're\b/gi,"we are").replace(/\bthey're\b/gi,"they are")
+  .replace(/\bthat's\b/gi,"that is").replace(/\bwhat's\b/gi,"what is").replace(/\bhere's\b/gi,"here is")
+  .replace(/\b(\w+)n't\b/gi,"$1 not").replace(/\b(\w+)'re\b/gi,"$1 are").replace(/\b(\w+)'ve\b/gi,"$1 have")
+  .replace(/\b(\w+)'ll\b/gi,"$1 will").replace(/\b(\w+)'d\b/gi,"$1 would").replace(/\b(\w+)'s\b/gi,"$1")
+  .replace(/\bAPI\b/g,"ay pee eye").replace(/\bJSON\b/gi,"jay son").replace(/\bID\b/g,"eye dee")
+  .replace(/\bGMT\b/g,"jee em tee").replace(/\bURL\b/g,"you are el").replace(/\bHTML\b/g,"aitch tee em el")
+  .replace(/\bCSS\b/g,"see ess ess").replace(/\bPWA\b/g,"pee double-you ay").replace(/\biOS\b/g,"eye oh ess")
+  .replace(/\bSMS\b/g,"ess em ess").replace(/\bOK\b/g,"okay").replace(/\be-mail\b/gi,"email")
   .replace(/\bAI\b/g,"ay eye").replace(/\bNN\b/g,"en en")
   .replace(/[“”‘’"'`(){}\[\]<>/\\|@#$%^&*_+=~]/g," ")
   .replace(/[;:—–]/g,",")
@@ -859,12 +870,12 @@ function phoneticSpeechText(t){
  }
  const parts=s.split(/(\uE000\d+\uE001|[.!?,]+|\s+)/).filter(part=>part!=="");
  const wordLows=parts.map(part=>{
-  const m=part.match(/^([A-Za-zɔɛŋ]+(?:-[A-Za-zɔɛŋ]+)*)/);
+  const m=part.match(/^([A-Za-zɔɛŋƆƐŊ]+(?:-[A-Za-zɔɛŋƆƐŊ]+)*)/);
   return m?m[1].toLowerCase():null;
  });
  s=parts.map((part,idx)=>{
   if(/^\uE000\d+\uE001$/.test(part)||/^[.!?,\s]+$/.test(part))return part;
-  const m=part.match(/^([A-Za-zɔɛŋ]+(?:-[A-Za-zɔɛŋ]+)*)(.*)$/);
+  const m=part.match(/^([A-Za-zɔɛŋƆƐŊ]+(?:-[A-Za-zɔɛŋƆƐŊ]+)*)(.*)$/);
   if(!m)return part.replace(/[^A-Za-z0-9.!?,\s-]/g," ");
   const neighbours=[wordLows[idx-2],wordLows[idx+2]].filter(Boolean);
   const likpakContext=neighbours.some(isLikpakToken);
@@ -1143,7 +1154,7 @@ function addMsg(text,who,opts){
     d.addEventListener("click",e=>{if(!e.target.closest("button"))d.classList.toggle("show-actions");});
     d.querySelector(".listenBtn").onclick=()=>speak(text);
     d.querySelector(".copyBtn").onclick=e=>{
-      if(navigator.clipboard)navigator.clipboard.writeText(text);
+      if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).catch(()=>setChatHint("Copy was blocked by the browser. Long-press the text to copy."));else setChatHint("Copy is not available here. Long-press the text to copy.");
       const b=e.currentTarget;b.setAttribute("aria-label","Copied");b.title="Copied";
       setTimeout(()=>{b.setAttribute("aria-label","Copy");b.title="Copy";},1400);
     };
@@ -1153,8 +1164,12 @@ function addMsg(text,who,opts){
   return d;
 }
 showEmptyState();
+let chatBusy=false;
 async function sendChat(){
+  if(chatBusy)return;
   const text=$("chatInput").value.trim();if(!text)return;
+  chatBusy=true;
+  const epoch=typeof chatEpoch!=="undefined"?chatEpoch:0;
   $("chatInput").value="";$("chatInput").style.height="auto";addMsg(text,"me");history.push({role:"user",content:text});
   const wait=addMsg("","ai");wait.innerHTML='<span class="typing" aria-label="Thinking"><i></i><i></i><i></i></span>';
   $("sendBtn").disabled=true;$("chatHint").textContent="";
@@ -1162,18 +1177,24 @@ async function sendChat(){
   if(quizState||/^(quiz me|start quiz|quiz|teach:|correct( me)?[: ]|my name is |what is my name)/i.test(text)){
     wait.remove();const reply=offlineAnswer(text);addMsg(reply,"ai",{speak:true});
     history.push({role:"assistant",content:reply});scheduleConversationSave();
-    $("sendBtn").disabled=false;$("chatInput").focus();return;
+    chatBusy=false;$("sendBtn").disabled=false;$("chatInput").focus();return;
   }
   try{
     const data=await api("/api/chat",{method:"POST",body:JSON.stringify({messages:history.slice(-12)})});
-    wait.remove();const reply=cleanReply(data.reply);addMsg(reply,"ai",{speak:true});
-    history.push({role:"assistant",content:reply});scheduleConversationSave();
+    wait.remove();
+    if(epoch===(typeof chatEpoch!=="undefined"?chatEpoch:0)){
+      const reply=cleanReply(data.reply);addMsg(reply,"ai",{speak:true});
+      history.push({role:"assistant",content:reply});scheduleConversationSave();
+    }
   }catch(err){
-    wait.remove();const reply=offlineAnswer(text);
-    addMsg(reply,"ai",{speak:true});
-    history.push({role:"assistant",content:reply});scheduleConversationSave();
+    wait.remove();
+    if(epoch===(typeof chatEpoch!=="undefined"?chatEpoch:0)){
+      const reply=offlineAnswer(text);
+      addMsg(reply,"ai",{speak:true});
+      history.push({role:"assistant",content:reply});scheduleConversationSave();
+    }
     checkHealth();
-  }finally{$("sendBtn").disabled=false;$("chatInput").focus();}
+  }finally{chatBusy=false;$("sendBtn").disabled=false;$("chatInput").focus();}
 }
 $("sendBtn").onclick=sendChat;
 $("chatInput").addEventListener("input",e=>{e.target.style.height="auto";e.target.style.height=Math.min(e.target.scrollHeight,120)+"px";});
@@ -1659,12 +1680,13 @@ async function initAuth(){
   updateAuthUI();
   try{
     const params=new URLSearchParams(location.search);
-    const token=params.get("reset");
+    const hashParams=new URLSearchParams(String(location.hash||"").replace(/^#/,""));
+    const token=hashParams.get("reset")||params.get("reset");
     if(token){
       resetToken=token;
       params.delete("reset");
       const query=params.toString();
-      history.replaceState(null,"",location.pathname+(query?"?"+query:"")+location.hash);
+      history.replaceState(null,"",location.pathname+(query?"?"+query:""));
     }
   }catch(e){}
   refreshChatList(); /* guest history on this device, fresh chat in view */

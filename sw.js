@@ -1,6 +1,6 @@
 "use strict";
 /* Konkomba AI service worker: app shell offline, API always network. */
-const CACHE = "konkomba-ai-v6";
+const CACHE = "konkomba-ai-v7";
 const SHELL = [
   "/",
   "/index.html",
