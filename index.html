@@ -30,6 +30,10 @@ section.view.active{display:flex;animation:rise .28s cubic-bezier(.22,.8,.3,1)}
 .chathead{flex:none;display:flex;align-items:center;gap:12px;padding:16px 22px 6px;max-width:820px;width:100%;margin:0 auto}
 .chathead .brand{font-weight:950;font-size:18px;letter-spacing:-.02em}
 .chathead .brand small{display:block;font-size:10px;color:var(--dim);font-weight:900;letter-spacing:.16em;text-transform:uppercase}
+.voicetoggle{margin-left:auto;width:44px;height:44px;flex:none;border-radius:50%;background:rgba(16,8,29,.75);border:1px solid var(--line2);color:#fff;display:grid;place-items:center;transition:all .15s ease}
+.voicetoggle svg{width:20px;height:20px}.voicetoggle:hover{border-color:var(--violet);transform:translateY(-1px)}
+.voicetoggle .slash{display:none}.voicetoggle.off{color:var(--dim)}
+.voicetoggle.off .waves{display:none}.voicetoggle.off .slash{display:block}
 .chatbox{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:20px;padding:22px 22px 18px;max-width:820px;width:100%;margin:0 auto;scrollbar-width:thin;scrollbar-color:var(--violet3) transparent}
 .msg{max-width:86%;white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px;line-height:1.6;animation:rise .25s ease}
 .msg.ai{align-self:flex-start;color:#f3efff;padding:2px 2px 2px 46px;position:relative}
@@ -185,7 +189,7 @@ input,select,textarea{font-size:16px}.entry .lk{overflow-wrap:anywhere}pre{max-w
 </nav>
 <main>
 <section class="view active" id="view-chat">
-<div class="chathead"><div class="brand">Konkomba AI<small>Likpakpaln Voice AI</small></div></div>
+<div class="chathead"><div class="brand">Konkomba AI<small>Likpakpaln Voice AI</small></div><button class="voicetoggle" id="voiceToggle" type="button" aria-pressed="true" aria-label="Voice replies on" title="Voice replies"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4Z"/><path class="waves" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9.5 9.5 0 0 1 0 13"/><path class="slash" d="m16 9 5 6M21 9l-5 6"/></svg></button></div>
 <div class="chatbox" id="chatbox" role="log" aria-label="Conversation" aria-live="polite"></div>
 <div class="chips" id="suggestions"></div>
 <div class="composerwrap">
@@ -204,7 +208,7 @@ input,select,textarea{font-size:16px}.entry .lk{overflow-wrap:anywhere}pre{max-w
 <p class="lede">Chat stays clean and alone. Everything else lives here.</p>
 <div class="group"><h3>Learn</h3><div class="toolgrid">
 <button class="tool" data-open="translator" type="button"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg></span><span><b>Translator</b><span>English and Likpakpaln, dictionary-true. Unknown words are never invented.</span></span><span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></button>
-<button class="tool" data-open="phrasebook" type="button"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span><span><b>Phrasebook</b><span>All 286 entries, fully offline. Search and filter by source.</span></span><span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></button>
+<button class="tool" data-open="phrasebook" type="button"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span><span><b>Phrasebook</b><span>All 287 entries, fully offline. Search and filter by source.</span></span><span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></button>
 </div></div>
 <div class="group"><h3>Build</h3><div class="toolgrid">
 <button class="tool" data-open="api" type="button"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg></span><span><b>API Explorer</b><span>Live Go backend endpoints. Run real requests and see JSON.</span></span><span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></button>
@@ -214,8 +218,8 @@ input,select,textarea{font-size:16px}.entry .lk{overflow-wrap:anywhere}pre{max-w
 <button class="tool" data-open="settings" type="button"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2Z"/></svg></span><span><b>Settings</b><span>Backend connection and status. No API key ever goes here.</span></span><span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></button>
 </div>
 <div class="stats">
-<div class="stat"><b>286</b><span>entries</span></div>
-<div class="stat"><b>202</b><span>taught</span></div>
+<div class="stat"><b>287</b><span>entries</span></div>
+<div class="stat"><b>203</b><span>taught</span></div>
 <div class="stat"><b>31 + 38</b><span>Bible + Online</span></div>
 <div class="stat"><b>15</b><span>Baasari labelled</span></div>
 </div>
@@ -240,7 +244,7 @@ input,select,textarea{font-size:16px}.entry .lk{overflow-wrap:anywhere}pre{max-w
 </div></section>
 
 <section class="view" id="view-phrasebook"><div class="panel">
-<div class="panelhead"><button class="back" data-back type="button" aria-label="Back to Tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg></button><div><h2>Phrasebook</h2><p class="sub">All 286 entries work offline. Search and filter by source.</p></div><div class="headmeta">Taught first</div></div>
+<div class="panelhead"><button class="back" data-back type="button" aria-label="Back to Tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg></button><div><h2>Phrasebook</h2><p class="sub">All 287 entries work offline. Search and filter by source.</p></div><div class="headmeta">Taught first</div></div>
 <div class="toolsbar">
 <input type="search" id="pbSearch" aria-label="Search phrasebook" placeholder="Search words, for example: thank, Adoon, family">
 <select id="pbCategory" aria-label="Phrasebook category"><option value="">All categories</option></select>
@@ -308,7 +312,7 @@ console.log(data.translation, data.mode);</pre></div>
 <div class="hint" id="backendHint" style="text-align:left"></div>
 </div>
 <div class="setcard"><h3>About</h3>
-<p style="margin:0">Konkomba AI by Nignantoni Nathaniel Ntefuni, Spibody Digitalz Hub. Building from scratch. 286 entries: 202 taught, 31 Bible, 38 Online, 15 Baasari labelled. The native speaker is the final authority on every word.</p>
+<p style="margin:0">Konkomba AI by Nignantoni Nathaniel Ntefuni, Spibody Digitalz Hub. Building from scratch. 287 entries: 203 taught, 31 Bible, 38 Online, 15 Baasari labelled. The native speaker is the final authority on every word.</p>
 </div>
 </div>
 </div></section>
@@ -319,7 +323,7 @@ console.log(data.translation, data.mode);</pre></div>
 </nav>
 <script>
 "use strict";
-const DICT=[["Adoon / Ndoo pua","Good morning","Greetings","","Taught",""],["Ani Nwiin","Good afternoon","Greetings","","Taught",""],["Kijook pua / Ani Kijook","Good evening","Greetings","","Taught",""],["Ngen baa?","Are you fine? / Is there sleep?","Greetings","Ngen = sleep","Taught",""],["Ngen","sleep","Greetings","","Taught",""],["Ngen jo mi","I am feeling sleepy","Greetings","","Taught",""],["Lafe bi","There is health / I am fine","Greetings","Reply to a greeting","Taught",""],["Ngen bi","I'm fine","Greetings","Variant reply to a greeting, alongside Lafe bi","Taught",""],["Ngem bi","I'm fine","Greetings","Variant reply to a greeting, alongside Lafe bi","Taught",""],["A puaa?","Are you fine? / Are you okay?","Greetings","","Taught",""],["Ni bi men / Awuin bi men","How are you?","Greetings","Awuin = your body (A-wu-in). Literally: how is your body?","Taught",""],["Awuin","your body","Greetings","Pronounced A-wu-in","Taught",""],["Ani Litunl","Thank you","Greetings","Pronounced li-tu-nl","Taught",""],["Ani Nsen","Welcome","Greetings","","Taught",""],["Uwumbor Ncheen si","Goodbye","Greetings","Literally: May God accompany you","Taught",""],["Ngangn si","Please","Greetings","Pronounced n-gan-gn si","Taught",""],["Gafrra / Gafara","Sorry","Greetings","Pronunciation varies among Konkombas","Taught",""],["mm / ehn (sound)","Yes","Greetings","A sound, not a written word","Taught",""],["nn nn (sound) / Debii","No","Greetings","A sound; Debii adopted from Twi","Taught",""],["Uwumbor","God","Greetings","","Taught",""],["N-nah","my mother","Family","","Taught",""],["Anah","your mother","Family","","Taught",""],["Ntii","my father","Family","","Taught",""],["Atii","your father","Family","","Taught",""],["Nbeel / Nbel","my brother","Family","","Taught",""],["Abel","your brother","Family","","Taught",""],["N-ninpken","my sister","Family","","Taught",""],["Aninkpen","your sister","Family","","Taught",""],["Uja / Uninja","man","Family","","Taught",""],["Upii / Uninpu","woman","Family","","Taught",""],["N-yaja","my grandfather","Family","","Taught",""],["Yaja","grandfather","Family","","Taught",""],["Ayaja","your grandpa","Family","","Taught",""],["N-yah","my grandmother","Family","","Taught",""],["Ayah","your grandma","Family","","Taught",""],["Ubu","child / kid","Family","","Taught",""],["Njo / Njua","my friend","Family","","Taught",""],["Ajua","your friend","Family","","Taught",""],["Jo / Jua","friend","Family","","Taught",""],["nbaa","1","Numbers","","Taught",""],["nle","2","Numbers","","Taught",""],["ntaa","3","Numbers","","Taught",""],["n-naa","4","Numbers","","Taught",""],["ngmoo","5","Numbers","","Taught",""],["nluu","6","Numbers","","Taught",""],["nluil","7","Numbers","","Taught",""],["n-niin","8","Numbers","","Taught",""],["nwe","9","Numbers","","Taught",""],["kipik / kipuik","10","Numbers","","Taught",""],["kipuik ni ubaa","11","Numbers","","Taught",""],["kipuik ni bile","12","Numbers","","Taught",""],["kipuik ni bitaa","13","Numbers","","Taught",""],["kipuik ni binaa","14","Numbers","","Taught",""],["kipuik ni bigmo","15","Numbers","","Taught",""],["kipuik ni bilu","16","Numbers","","Taught",""],["kipuik ni beluil","17","Numbers","","Taught",""],["kipuik ni biniin","18","Numbers","","Taught",""],["kipuik ni biwe","19","Numbers","","Taught",""],["nmonlku","20","Numbers","","Taught",""],["Sikuul","school","School","","Taught",""],["Sikuul abinbim","school life","School","","Taught",""],["Nbinbim","life","School","","Taught",""],["Ngben","book","School","","Taught",""],["Uwonmol / Umomok","teacher","School","","Taught",""],["Usikuulbu","student","School","","Taught",""],["Bem / Bei","learn","School","","Taught",""],["Kanl / Ken / Kam","read","School","","Taught",""],["Gman / Gmam","write","School","","Taught",""],["Lidichanl","house","School","","Taught",""],["Tijir","food","School","","Taught",""],["N-nyin / N-nyuin","water","School","","Taught",""],["Nla si / Ngee si / N-neen si","I love you","Sentences","","Taught",""],["Bi yin si mein / men / main","What is your name?","Sentences","","Taught",""],["Bi yin mi kee Nathaniel / Mayinbil nsen Nathaniel","My name is Nathaniel","Sentences","","Taught",""],["Achala bu?","Where are you going?","Sentences","","Taught",""],["Ncha sikuul a","I am going to school","Sentences","","Taught",""],["Uwumbor nbin abu / apu","God bless you","Sentences","","Taught",""],["Uwumbor bin","God has blessed","Sentences","","Taught",""],["Yesu a marwin","Merry Christmas","Sentences","","Taught",""],["Usapuan","Lady","People","","Taught",""],["Usen usapuan","She is a lady","Sentences","","Taught",""],["Nla si pam","I love you so much","Sentences","","Taught",""],["Amu la maa?","Do you love me too?","Sentences","","Taught",""],["Ncha church asori","I am going to church","Sentences","","Taught",""],["Nwiin","day","Daily Life","","Taught",""],["Iwiin","days","Daily Life","","Taught",""],["Udin","enemy","People","","Taught",""],["Kiwankuk","animal","Animals","","Taught",""],["Timovnawen","Something coming from bush","Daily Life","","Taught",""],["Ndaan","drink","Daily Life","","Taught",""],["Ugno","Goat","Animals","","Taught",""],["Upi","Sheep","Animals","","Taught",""],["Una","Cow","Animals","","Taught",""],["Ugber","Pig","Animals","","Taught",""],["Nweja","uncle (mother's brother)","Family","","Taught",""],["Ntowa","uncle (father's brother)","Family","","Taught",""],["Nnawa","Aunty (mother's sister)","Family","","Taught",""],["Npuv","Aunty (father's sister)","Family","","Taught",""],["A la kpu","You will die","Sentences","","Taught",""],["Ujov","Fowl","Animals","","Taught",""],["Unayuk","Thief","People","","Taught",""],["Udagov","Prostitute","People","","Taught",""],["Uwanmer","beggar","People","","Taught",""],["Udidiv","follower","People","","Taught",""],["Ufanyur","Smoker","People","","Taught",""],["Lichakiti gen","go and sleep","Sentences","","Taught",""],["Tibunbun","Sickness","Daily Life","","Taught",""],["Nbuin","I am sick","Sentences","","Taught",""],["Nimo","It's sweet / it's fine","Daily Life","","Taught",""],["Nimo pam","It is very sweet","Sentences","","Taught",""],["Apuv","You are old","Sentences","","Taught",""],["A boin","You are dirty","Sentences","","Taught",""],["Nibonbon","black","Colours","","Taught",""],["Nimanman","red","Colours","","Taught",""],["Nikusoon","green","Colours","","Taught",""],["Ndiyuin","yellow","Colours","","Taught",""],["Nkuk","100 / hundred","Numbers","","Taught",""],["Lichur","thousand","Numbers","","Taught",""],["Bisaa","food","Daily Life","","Taught",""],["Ji Tijir","eat food","Daily Life","","Taught",""],["Nmuanor nmuen","Happiness","Daily Life","","Taught",""],["Apoppin","Peace","Daily Life","","Taught",""],["Tijikar","food","Daily Life","","Taught",""],["Tiyikpir","hair","Daily Life","","Taught",""],["Ujikpicher","Barber","People","","Taught",""],["Litunl","work","Daily Life","Ani Litunl = thank you","Taught",""],["Ukosal","Hen","Animals","Female fowl","Taught",""],["Ukoja","He-cock (rooster)","Animals","Male fowl","Taught",""],["Ukulo","fowl / chicken (general name for all)","Animals","General name for all fowl","Taught",""],["Ukoninkpel","Chicken","Animals","","Taught",""],["Nban ke n-yor si uninpu","I want to marry you as my wife","Sentences","","Taught",""],["Nban ke n-yor si upii","I want to marry you as my wife","Sentences","Variant of: Nban ke n-yor si uninpu","Taught",""],["Likul","hoe","Daily Life","Taught variant; online spelling: Likuul","Taught",""],["Unyi","crocodile","Animals","","Taught",""],["Utakpaja","lizard","Animals","","Taught",""],["Npuan","strength","Daily Life","","Taught",""],["Ala mala chala?","Where are you in hurry to?","Sentences","","Taught",""],["Mala","fast / hurry","Daily Life","","Taught",""],["Gna mala","hurry up / be fast","Daily Life","","Taught",""],["Lichinl","yard","Daily Life","","Taught",""],["Lininbasanl","Mercy","Daily Life","","Taught",""],["Ndindan","my Lord","Bible","Taught by Nignantoni","Taught",""],["Ubua","dog","Animals","Taught; online word: Kiboko","Taught",""],["Ubonyindan","someone who likes talking about people's matter","People","","Taught",""],["Chapin","forgiveness","Daily Life","","Taught",""],["Chapin mi","forgive me","Sentences","","Taught",""],["Ayil kaa gnen","you aren't lucky","Sentences","","Taught",""],["Ukpi","someone died","Sentences","","Taught",""],["Unyaan","good one","Daily Life","","Taught",""],["Tiwanyan","good thing","Daily Life","","Taught",""],["Tibonyan","good matter / good talk","Daily Life","Also a person's name","Taught",""],["Asun a?","Have you forgotten?","Sentences","","Taught",""],["Dicha","forget","Daily Life","","Taught",""],["Dilii","leave it","Daily Life","","Taught",""],["Licha","leave","Daily Life","","Taught",""],["Nchal","my husband","Family","","Taught",""],["Ntakpopuan","motivation","Daily Life","","Taught",""],["Ngna baa?","What did I do?","Sentences","","Taught",""],["Ngna men","what do I do","Sentences","","Taught",""],["Lisibil","insult","Daily Life","","Taught",""],["Limobunl","word","Daily Life","Bible spelling: limɔboln","Taught",""],["Nyun","time","Daily Life","","Taught",""],["Uwumbor Atuun","God's Angel","Bible","Taught by Nignantoni","Taught",""],["Kinimbogn","devil","Bible","Taught by Nignantoni; Bible form: kinimbɔŋ","Taught",""],["Nteetsakpin","a big forest","Bible","Taught by Nignantoni; Bible form: nteersakpiin","Taught",""],["Aajapuan","your son","Bible","Taught by Nignantoni; Bible form: aajapɔɔn","Taught",""],["Gnitakpal","stones","Bible","Taught by Nignantoni; singular: Litakpal = stone. Bible form: ŋitakpal","Taught",""],["Tijikaar","food","Bible","Taught by Nignantoni; variant of Tijikar","Taught",""],["Unii / Unul","person","Bible","Taught by Nignantoni; Bible form: unii","Taught",""],["Limofal","nose / life","Bible","Taught by Nignantoni; both meanings: nose, and life. Bible form: limɔfal","Taught",""],["Mob","end","Bible","Taught by Nignantoni; Bible form: mɔb","Taught",""],["Lik","look","Bible","Taught by Nignantoni","Taught",""],["Joo","holding","Bible","Taught by Nignantoni","Taught",""],["Pak","respect","Bible","Taught by Nignantoni","Taught",""],["Ligongoln / Liganganl","drum","Bible","Taught by Nignantoni","Taught",""],["Nmaal","family","Bible","Taught by Nignantoni; Bible form: aamaal = your family","Taught",""],["Aamaal","your family","Bible","Taught by Nignantoni; Nmaal = family","Taught",""],["Aayaabil","your son's child / grandchild","Bible","Taught by Nignantoni","Taught",""],["Ponn","new","Bible","Taught by Nignantoni; Bible form: ponn","Taught",""],["Ubor","King","Bible","Taught by Nignantoni; Bible form: ubɔr","Taught",""],["Aachal","your husband","Bible","Taught by Nignantoni; Nchal = my husband","Taught",""],["Aanileekoo","the chosen one","Bible","Taught by Nignantoni; example: Uwumbor aanileekoo Kristo = God's chosen one, Christ","Taught",""],["Lipuul","stomach / pregnancy","Bible","Taught by Nignantoni; also referred to as pregnancy: aakpa lipuul = you are pregnant","Taught",""],["Aafuur","you rested","Bible","Taught by Nignantoni","Taught",""],["Uninyaan","a good person","Bible","Taught by Nignantoni","Taught",""],["Inimoon / Inimuaan","shy / shyness","Bible","Taught by Nignantoni; Bible form: inimɔɔn","Taught",""],["Tibor","talk","Bible","Taught by Nignantoni; Bible form: tibɔr","Taught",""],["Bui / Lein","said","Bible","Taught by Nignantoni","Taught",""],["Aatign","your land","Bible","Taught by Nignantoni; Bible form: aatiŋ (gn = ŋ)","Taught",""],["Gnun","head","Bible","Taught by Nignantoni; Bible form: ŋun (gn = ŋ)","Taught",""],["Muk","worried","Bible","Taught by Nignantoni","Taught",""],["Kaal","sit","Bible","Taught by Nignantoni","Taught",""],["Yidaan","head / leader","Bible","Taught by Nignantoni; Uyidaan = headmaster, head of state","Taught",""],["Aanib","your people","Bible","Taught by Nignantoni","Taught",""],["Koo","entered","Bible","Taught by Nignantoni","Taught",""],["Gnaan","that","Bible","Taught by Nignantoni; example: aanib gnaan = that your people (those people of yours)","Taught",""],["Doon","lay down","Bible","Taught by Nignantoni","Taught",""],["Ipiin","gift","Bible","Taught by Nignantoni","Taught",""],["Salmaa","gold","Bible","Taught by Nignantoni","Taught",""],["Tulalee / Tubalee","perfume","Bible","Taught by Nignantoni","Taught",""],["Nsan","path","Bible","Taught by Nignantoni","Taught",""],["Kun","went home","Bible","Taught by Nignantoni","Taught",""],["Linuul","yam","Daily Life","Source: Wikipedia","Online",""],["Chapiln","forgive","Daily Life","Source: Wikipedia","Online",""],["Da","buy","Daily Life","Source: Wikipedia","Online",""],["Kpe","add","Daily Life","Source: Wikipedia","Online",""],["Falaa","suffering","Daily Life","Source: Wikipedia","Online",""],["Gaa","take","Daily Life","Source: Wikipedia","Online",""],["Gbi","dig","Daily Life","Source: Wikipedia","Online",""],["Haali","even","Daily Life","Source: Wikipedia","Online",""],["Ipii","sheep (plural)","Animals","Plural; taught singular: Upi. Source: Wikipedia","Online",""],["Kijuk","knife","Daily Life","Source: Wikipedia","Online",""],["Kiyiik","calabash","Daily Life","Source: Wikipedia","Online",""],["Lafee","health","Daily Life","Source: Wikipedia","Online",""],["Limual","river","Nature","Source: Wikipedia","Online",""],["Ngaan / Ŋaan","cook / boil","Daily Life","Source: Wikipedia","Online",""],["Lijol","mountain / plateau / highland","Nature","Source: Wikipedia","Online",""],["Mok / Mɔk","show / teach","School","Source: Wikipedia","Online",""],["Ipaar","benefit / profit","Daily Life","Source: Wikipedia","Online",""],["Kisaak","farm","Daily Life","Source: Wikipedia","Online",""],["Litakpaal","stone / rock","Nature","Source: Wikipedia","Online",""],["Likuul","hoe","Daily Life","Source: Wikipedia","Online",""],["Liyimbil","name","Daily Life","Source: Wikipedia","Online",""],["Nlan","song","Daily Life","Source: Wikipedia","Online",""],["Busu","tree","Nature","Source: Wikipedia","Online",""],["Nyaan","salt","Daily Life","Source: Wikipedia","Online",""],["Unil","person","People","Source: Terraverba","Online",""],["Dinimbil","eye","Body","Source: Terraverba","Online",""],["Ditafal","ear","Body","Source: Terraverba","Online",""],["Dimonfal","nose","Body","Source: Terraverba","Online",""],["Dilimbil","tongue","Body","Source: Terraverba","Online",""],["Fatiku","blood","Body","Source: Terraverba","Online",""],["Dikpabil","bone","Body","Source: Terraverba","Online",""],["Kiboko","dog","Animals","Source: Terraverba","Online",""],["Ujom","fish","Animals","Source: Terraverba","Online",""],["Ubopɔɔn","baby","People","Source: Zosha","Online",""],["Ubijabo","boy","People","Source: Zosha","Online",""],["Upiibo","girl","People","Source: Zosha","Online",""],["Saafii","key","Daily Life","Source: Zosha","Online",""],["Ji / Jin","to eat","Daily Life","Taught phrase: Ji Tijir = eat food. Source: Zosha","Online",""],["Uwumbɔr","God (Bible spelling)","Bible","Bible spelling; taught form: Uwumbor","Bible",""],["Yesu","Jesus","Bible","Confirmed by Nignantoni","Bible",""],["Kristo","Christ","Bible","","Bible",""],["Yesu Kristo","Jesus Christ","Bible","","Bible",""],["Uwumbɔr aagbaŋ","God's book / the Bible","Bible","Title of the Likpakpaln Bible","Bible",""],["Kigbaŋ","book","Bible","","Bible",""],["Binib","people","Bible","","Bible",""],["Dulnyaa","world / earth","Bible","","Bible",""],["Paacham","heaven","Bible","","Bible",""],["Uwumbɔr aanaan","God's kingdom","Bible","","Bible",""],["Tibɔnyaan","good news","Bible","","Bible",""],["Mpɔɔn","power / strength","Bible","","Bible",""],["Waadidiliib","his disciples","Bible","","Bible",""],["Kinipaak","crowd","Bible","","Bible",""],["Matiu","Matthew","Bible","Bible book name","Bible",""],["Mak","Mark","Bible","Bible book name","Bible",""],["Luk","Luke","Bible","Bible book name","Bible",""],["Jɔnn","John","Bible","Bible name","Bible",""],["Piita","Peter","Bible","","Bible",""],["Pɔɔl","Paul","Bible","","Bible",""],["Mari","Mary","Bible","","Bible",""],["Josef","Joseph","Bible","","Bible",""],["Jerusalem","Jerusalem","Bible","","Bible",""],["Galilee","Galilee","Bible","","Bible",""],["Babiloŋ","Babylon","Bible","","Bible",""],["Tite Uwumbɔr","Our Father (God)","Bible","Lord's Prayer","Bible",""],["cha saanaan dan","Thy kingdom come","Bible","Lord's Prayer","Bible",""],["Tiin timi din aawiin aajikaar","Give us today our daily bread","Bible","Lord's Prayer","Bible",""],["Cha timi aatunwanbir pinn timi","Forgive us our sins","Bible","Lord's Prayer","Bible",""],["Taa cha ti kan ntɔŋ","Lead us not into temptation","Bible","Lord's Prayer","Bible",""],["Uwumbɔr aanyoor bi bi pu","God's blessing is on them","Bible","Beatitudes (Matthew 5)","Bible",""],["Mbɔɔti / Mbo","Hello / Greetings","Greetings","A widely used everyday greeting; tone and spelling vary slightly across Konkomba communities.","Baasari","mm-BAW-tee / mm-BOH"],["N-kpakpaan, ni bu ni ki?","Good morning, how did you wake up?","Greetings","Traditional morning inquiry asking about the well-being of the household.","Baasari","n-kpah-KPAHN, nee boo nee kee"],["A bu ni ki?","How are you?","Greetings","Friendly singular check-in used in daily conversation.","Baasari","ah boo nee kee"],["M bi laafee","I am well / I am in peace","Greetings","Common response expressing good health and peace (\"laafee\").","Baasari","mm bee lah-FEH"],["Ni mɔmɔk, ti puur","Welcome to everyone","Greetings","Warm hospitality greeting when receiving guests or visitors.","Baasari","nee maw-MAWK, tee poor"],["Ni tii m pa","Thank you","Courtesy","Everyday expression of gratitude; elders are addressed respectfully.","Baasari","nee tee mm pah"],["Uwumbɔr ŋa liŋal","Thank you very much (May God bless you)","Courtesy","Deep gratitude invoking Uwumbɔr (God), widely used in formal and community settings.","Baasari","oo-woom-BAWR ngah lee-ngahl"],["Gaafara","Excuse me / Sorry","Courtesy","Polite pardon used across northern Ghana when passing or apologizing.","Baasari","gah-fah-RAH"],["Ti kan ki gbaa","We will see each other again","Courtesy","Parting phrase emphasizing continued relationship rather than a final goodbye.","Baasari","tee kahn kee gbah"],["Ba li yin aa?","What is your name?","Conversation","Direct question used when first meeting someone.","Baasari","bah lee yeen ah"],["M yin ...","My name is ...","Conversation","Replace the ellipsis with your name.","Baasari","mm yeen ..."],["M gɔr Likpakpaln","I understand Konkomba (Likpakpaln)","Conversation","Likpakpaln is the autonym of the Konkomba language.","Baasari","mm gawr lee-kpah-kpahln"],["M ban m bɔr Likpakpaln","I want to learn Konkomba","Conversation","Useful opener for learners and language-preservation apps.","Baasari","mm bahn mm bawr lee-kpah-kpahln"],["A yaab bi laafee?","Is your family well?","Community","Asking about someone’s household is a central sign of respect in Bikpakpaam culture.","Baasari","ah yahb bee lah-FEH"],["Ti laafee puur","Peace be with us all","Community","Used when opening gatherings, community meetings, and radio broadcasts.","Baasari","tee lah-FEH poor"]];
+const DICT=[["Adoon / Ndoo pua","Good morning","Greetings","","Taught",""],["Ani Nwiin","Good afternoon","Greetings","","Taught",""],["Kijook pua / Ani Kijook","Good evening","Greetings","","Taught",""],["Ngen baa?","Are you fine? / Is there sleep?","Greetings","Ngen = sleep","Taught",""],["Ngen","sleep","Greetings","","Taught",""],["Ngen jo mi","I am feeling sleepy","Greetings","","Taught",""],["Lafe bi","There is health / I am fine","Greetings","Reply to a greeting","Taught",""],["Ngen bi","I'm fine","Greetings","Variant reply to a greeting, alongside Lafe bi","Taught",""],["Ngem bi","I'm fine","Greetings","Variant reply to a greeting, alongside Lafe bi","Taught",""],["A puaa?","Are you fine? / Are you okay?","Greetings","","Taught",""],["Ni bi men / Awuin bi men","How are you?","Greetings","Awuin = your body (A-wu-in). Literally: how is your body?","Taught",""],["Ni soor","better / I am better","Greetings","Reply when asked Ni bi men (how are you)","Taught","nee sohr"],["Awuin","your body","Greetings","Pronounced A-wu-in","Taught",""],["Ani Litunl","Thank you","Greetings","Pronounced li-tu-nl","Taught",""],["Ani Nsen","Welcome","Greetings","","Taught",""],["Uwumbor Ncheen si","Goodbye","Greetings","Literally: May God accompany you","Taught",""],["Ngangn si","Please","Greetings","Pronounced n-gan-gn si","Taught",""],["Gafrra / Gafara","Sorry","Greetings","Pronunciation varies among Konkombas","Taught",""],["mm / ehn (sound)","Yes","Greetings","A sound, not a written word","Taught",""],["nn nn (sound) / Debii","No","Greetings","A sound; Debii adopted from Twi","Taught",""],["Uwumbor","God","Greetings","","Taught",""],["N-nah","my mother","Family","","Taught",""],["Anah","your mother","Family","","Taught",""],["Ntii","my father","Family","","Taught",""],["Atii","your father","Family","","Taught",""],["Nbeel / Nbel","my brother","Family","","Taught",""],["Abel","your brother","Family","","Taught",""],["N-ninpken","my sister","Family","","Taught",""],["Aninkpen","your sister","Family","","Taught",""],["Uja / Uninja","man","Family","","Taught",""],["Upii / Uninpu","woman","Family","","Taught",""],["N-yaja","my grandfather","Family","","Taught",""],["Yaja","grandfather","Family","","Taught",""],["Ayaja","your grandpa","Family","","Taught",""],["N-yah","my grandmother","Family","","Taught",""],["Ayah","your grandma","Family","","Taught",""],["Ubu","child / kid","Family","","Taught",""],["Njo / Njua","my friend","Family","","Taught",""],["Ajua","your friend","Family","","Taught",""],["Jo / Jua","friend","Family","","Taught",""],["nbaa","1","Numbers","","Taught",""],["nle","2","Numbers","","Taught",""],["ntaa","3","Numbers","","Taught",""],["n-naa","4","Numbers","","Taught",""],["ngmoo","5","Numbers","","Taught",""],["nluu","6","Numbers","","Taught",""],["nluil","7","Numbers","","Taught",""],["n-niin","8","Numbers","","Taught",""],["nwe","9","Numbers","","Taught",""],["kipik / kipuik","10","Numbers","","Taught",""],["kipuik ni ubaa","11","Numbers","","Taught",""],["kipuik ni bile","12","Numbers","","Taught",""],["kipuik ni bitaa","13","Numbers","","Taught",""],["kipuik ni binaa","14","Numbers","","Taught",""],["kipuik ni bigmo","15","Numbers","","Taught",""],["kipuik ni bilu","16","Numbers","","Taught",""],["kipuik ni beluil","17","Numbers","","Taught",""],["kipuik ni biniin","18","Numbers","","Taught",""],["kipuik ni biwe","19","Numbers","","Taught",""],["nmonlku","20","Numbers","","Taught",""],["Sikuul","school","School","","Taught",""],["Sikuul abinbim","school life","School","","Taught",""],["Nbinbim","life","School","","Taught",""],["Ngben","book","School","","Taught",""],["Uwonmol / Umomok","teacher","School","","Taught",""],["Usikuulbu","student","School","","Taught",""],["Bem / Bei","learn","School","","Taught",""],["Kanl / Ken / Kam","read","School","","Taught",""],["Gman / Gmam","write","School","","Taught",""],["Lidichanl","house","School","","Taught",""],["Tijir","food","School","","Taught",""],["N-nyin / N-nyuin","water","School","","Taught",""],["Nla si / Ngee si / N-neen si","I love you","Sentences","","Taught",""],["Bi yin si mein / men / main","What is your name?","Sentences","","Taught",""],["Bi yin mi kee Nathaniel / Mayinbil nsen Nathaniel","My name is Nathaniel","Sentences","","Taught",""],["Achala bu?","Where are you going?","Sentences","","Taught",""],["Ncha sikuul a","I am going to school","Sentences","","Taught",""],["Uwumbor nbin abu / apu","God bless you","Sentences","","Taught",""],["Uwumbor bin","God has blessed","Sentences","","Taught",""],["Yesu a marwin","Merry Christmas","Sentences","","Taught",""],["Usapuan","Lady","People","","Taught",""],["Usen usapuan","She is a lady","Sentences","","Taught",""],["Nla si pam","I love you so much","Sentences","","Taught",""],["Amu la maa?","Do you love me too?","Sentences","","Taught",""],["Ncha church asori","I am going to church","Sentences","","Taught",""],["Nwiin","day","Daily Life","","Taught",""],["Iwiin","days","Daily Life","","Taught",""],["Udin","enemy","People","","Taught",""],["Kiwankuk","animal","Animals","","Taught",""],["Timovnawen","Something coming from bush","Daily Life","","Taught",""],["Ndaan","drink","Daily Life","","Taught",""],["Ugno","Goat","Animals","","Taught",""],["Upi","Sheep","Animals","","Taught",""],["Una","Cow","Animals","","Taught",""],["Ugber","Pig","Animals","","Taught",""],["Nweja","uncle (mother's brother)","Family","","Taught",""],["Ntowa","uncle (father's brother)","Family","","Taught",""],["Nnawa","Aunty (mother's sister)","Family","","Taught",""],["Npuv","Aunty (father's sister)","Family","","Taught",""],["A la kpu","You will die","Sentences","","Taught",""],["Ujov","Fowl","Animals","","Taught",""],["Unayuk","Thief","People","","Taught",""],["Udagov","Prostitute","People","","Taught",""],["Uwanmer","beggar","People","","Taught",""],["Udidiv","follower","People","","Taught",""],["Ufanyur","Smoker","People","","Taught",""],["Lichakiti gen","go and sleep","Sentences","","Taught",""],["Tibunbun","Sickness","Daily Life","","Taught",""],["Nbuin","I am sick","Sentences","","Taught",""],["Nimo","It's sweet / it's fine","Daily Life","","Taught",""],["Nimo pam","It is very sweet","Sentences","","Taught",""],["Apuv","You are old","Sentences","","Taught",""],["A boin","You are dirty","Sentences","","Taught",""],["Nibonbon","black","Colours","","Taught",""],["Nimanman","red","Colours","","Taught",""],["Nikusoon","green","Colours","","Taught",""],["Ndiyuin","yellow","Colours","","Taught",""],["Nkuk","100 / hundred","Numbers","","Taught",""],["Lichur","thousand","Numbers","","Taught",""],["Bisaa","food","Daily Life","","Taught",""],["Ji Tijir","eat food","Daily Life","","Taught",""],["Nmuanor nmuen","Happiness","Daily Life","","Taught",""],["Apoppin","Peace","Daily Life","","Taught",""],["Tijikar","food","Daily Life","","Taught",""],["Tiyikpir","hair","Daily Life","","Taught",""],["Ujikpicher","Barber","People","","Taught",""],["Litunl","work","Daily Life","Ani Litunl = thank you","Taught",""],["Ukosal","Hen","Animals","Female fowl","Taught",""],["Ukoja","He-cock (rooster)","Animals","Male fowl","Taught",""],["Ukulo","fowl / chicken (general name for all)","Animals","General name for all fowl","Taught",""],["Ukoninkpel","Chicken","Animals","","Taught",""],["Nban ke n-yor si uninpu","I want to marry you as my wife","Sentences","","Taught",""],["Nban ke n-yor si upii","I want to marry you as my wife","Sentences","Variant of: Nban ke n-yor si uninpu","Taught",""],["Likul","hoe","Daily Life","Taught variant; online spelling: Likuul","Taught",""],["Unyi","crocodile","Animals","","Taught",""],["Utakpaja","lizard","Animals","","Taught",""],["Npuan","strength","Daily Life","","Taught",""],["Ala mala chala?","Where are you in hurry to?","Sentences","","Taught",""],["Mala","fast / hurry","Daily Life","","Taught",""],["Gna mala","hurry up / be fast","Daily Life","","Taught",""],["Lichinl","yard","Daily Life","","Taught",""],["Lininbasanl","Mercy","Daily Life","","Taught",""],["Ndindan","my Lord","Bible","Taught by Nignantoni","Taught",""],["Ubua","dog","Animals","Taught; online word: Kiboko","Taught",""],["Ubonyindan","someone who likes talking about people's matter","People","","Taught",""],["Chapin","forgiveness","Daily Life","","Taught",""],["Chapin mi","forgive me","Sentences","","Taught",""],["Ayil kaa gnen","you aren't lucky","Sentences","","Taught",""],["Ukpi","someone died","Sentences","","Taught",""],["Unyaan","good one","Daily Life","","Taught",""],["Tiwanyan","good thing","Daily Life","","Taught",""],["Tibonyan","good matter / good talk","Daily Life","Also a person's name","Taught",""],["Asun a?","Have you forgotten?","Sentences","","Taught",""],["Dicha","forget","Daily Life","","Taught",""],["Dilii","leave it","Daily Life","","Taught",""],["Licha","leave","Daily Life","","Taught",""],["Nchal","my husband","Family","","Taught",""],["Ntakpopuan","motivation","Daily Life","","Taught",""],["Ngna baa?","What did I do?","Sentences","","Taught",""],["Ngna men","what do I do","Sentences","","Taught",""],["Lisibil","insult","Daily Life","","Taught",""],["Limobunl","word","Daily Life","Bible spelling: limɔboln","Taught",""],["Nyun","time","Daily Life","","Taught",""],["Uwumbor Atuun","God's Angel","Bible","Taught by Nignantoni","Taught",""],["Kinimbogn","devil","Bible","Taught by Nignantoni; Bible form: kinimbɔŋ","Taught",""],["Nteetsakpin","a big forest","Bible","Taught by Nignantoni; Bible form: nteersakpiin","Taught",""],["Aajapuan","your son","Bible","Taught by Nignantoni; Bible form: aajapɔɔn","Taught",""],["Gnitakpal","stones","Bible","Taught by Nignantoni; singular: Litakpal = stone. Bible form: ŋitakpal","Taught",""],["Tijikaar","food","Bible","Taught by Nignantoni; variant of Tijikar","Taught",""],["Unii / Unul","person","Bible","Taught by Nignantoni; Bible form: unii","Taught",""],["Limofal","nose / life","Bible","Taught by Nignantoni; both meanings: nose, and life. Bible form: limɔfal","Taught",""],["Mob","end","Bible","Taught by Nignantoni; Bible form: mɔb","Taught",""],["Lik","look","Bible","Taught by Nignantoni","Taught",""],["Joo","holding","Bible","Taught by Nignantoni","Taught",""],["Pak","respect","Bible","Taught by Nignantoni","Taught",""],["Ligongoln / Liganganl","drum","Bible","Taught by Nignantoni","Taught",""],["Nmaal","family","Bible","Taught by Nignantoni; Bible form: aamaal = your family","Taught",""],["Aamaal","your family","Bible","Taught by Nignantoni; Nmaal = family","Taught",""],["Aayaabil","your son's child / grandchild","Bible","Taught by Nignantoni","Taught",""],["Ponn","new","Bible","Taught by Nignantoni; Bible form: ponn","Taught",""],["Ubor","King","Bible","Taught by Nignantoni; Bible form: ubɔr","Taught",""],["Aachal","your husband","Bible","Taught by Nignantoni; Nchal = my husband","Taught",""],["Aanileekoo","the chosen one","Bible","Taught by Nignantoni; example: Uwumbor aanileekoo Kristo = God's chosen one, Christ","Taught",""],["Lipuul","stomach / pregnancy","Bible","Taught by Nignantoni; also referred to as pregnancy: aakpa lipuul = you are pregnant","Taught",""],["Aafuur","you rested","Bible","Taught by Nignantoni","Taught",""],["Uninyaan","a good person","Bible","Taught by Nignantoni","Taught",""],["Inimoon / Inimuaan","shy / shyness","Bible","Taught by Nignantoni; Bible form: inimɔɔn","Taught",""],["Tibor","talk","Bible","Taught by Nignantoni; Bible form: tibɔr","Taught",""],["Bui / Lein","said","Bible","Taught by Nignantoni","Taught",""],["Aatign","your land","Bible","Taught by Nignantoni; Bible form: aatiŋ (gn = ŋ)","Taught",""],["Gnun","head","Bible","Taught by Nignantoni; Bible form: ŋun (gn = ŋ)","Taught",""],["Muk","worried","Bible","Taught by Nignantoni","Taught",""],["Kaal","sit","Bible","Taught by Nignantoni","Taught",""],["Yidaan","head / leader","Bible","Taught by Nignantoni; Uyidaan = headmaster, head of state","Taught",""],["Aanib","your people","Bible","Taught by Nignantoni","Taught",""],["Koo","entered","Bible","Taught by Nignantoni","Taught",""],["Gnaan","that","Bible","Taught by Nignantoni; example: aanib gnaan = that your people (those people of yours)","Taught",""],["Doon","lay down","Bible","Taught by Nignantoni","Taught",""],["Ipiin","gift","Bible","Taught by Nignantoni","Taught",""],["Salmaa","gold","Bible","Taught by Nignantoni","Taught",""],["Tulalee / Tubalee","perfume","Bible","Taught by Nignantoni","Taught",""],["Nsan","path","Bible","Taught by Nignantoni","Taught",""],["Kun","went home","Bible","Taught by Nignantoni","Taught",""],["Linuul","yam","Daily Life","Source: Wikipedia","Online",""],["Chapiln","forgive","Daily Life","Source: Wikipedia","Online",""],["Da","buy","Daily Life","Source: Wikipedia","Online",""],["Kpe","add","Daily Life","Source: Wikipedia","Online",""],["Falaa","suffering","Daily Life","Source: Wikipedia","Online",""],["Gaa","take","Daily Life","Source: Wikipedia","Online",""],["Gbi","dig","Daily Life","Source: Wikipedia","Online",""],["Haali","even","Daily Life","Source: Wikipedia","Online",""],["Ipii","sheep (plural)","Animals","Plural; taught singular: Upi. Source: Wikipedia","Online",""],["Kijuk","knife","Daily Life","Source: Wikipedia","Online",""],["Kiyiik","calabash","Daily Life","Source: Wikipedia","Online",""],["Lafee","health","Daily Life","Source: Wikipedia","Online",""],["Limual","river","Nature","Source: Wikipedia","Online",""],["Ngaan / Ŋaan","cook / boil","Daily Life","Source: Wikipedia","Online",""],["Lijol","mountain / plateau / highland","Nature","Source: Wikipedia","Online",""],["Mok / Mɔk","show / teach","School","Source: Wikipedia","Online",""],["Ipaar","benefit / profit","Daily Life","Source: Wikipedia","Online",""],["Kisaak","farm","Daily Life","Source: Wikipedia","Online",""],["Litakpaal","stone / rock","Nature","Source: Wikipedia","Online",""],["Likuul","hoe","Daily Life","Source: Wikipedia","Online",""],["Liyimbil","name","Daily Life","Source: Wikipedia","Online",""],["Nlan","song","Daily Life","Source: Wikipedia","Online",""],["Busu","tree","Nature","Source: Wikipedia","Online",""],["Nyaan","salt","Daily Life","Source: Wikipedia","Online",""],["Unil","person","People","Source: Terraverba","Online",""],["Dinimbil","eye","Body","Source: Terraverba","Online",""],["Ditafal","ear","Body","Source: Terraverba","Online",""],["Dimonfal","nose","Body","Source: Terraverba","Online",""],["Dilimbil","tongue","Body","Source: Terraverba","Online",""],["Fatiku","blood","Body","Source: Terraverba","Online",""],["Dikpabil","bone","Body","Source: Terraverba","Online",""],["Kiboko","dog","Animals","Source: Terraverba","Online",""],["Ujom","fish","Animals","Source: Terraverba","Online",""],["Ubopɔɔn","baby","People","Source: Zosha","Online",""],["Ubijabo","boy","People","Source: Zosha","Online",""],["Upiibo","girl","People","Source: Zosha","Online",""],["Saafii","key","Daily Life","Source: Zosha","Online",""],["Ji / Jin","to eat","Daily Life","Taught phrase: Ji Tijir = eat food. Source: Zosha","Online",""],["Uwumbɔr","God (Bible spelling)","Bible","Bible spelling; taught form: Uwumbor","Bible",""],["Yesu","Jesus","Bible","Confirmed by Nignantoni","Bible",""],["Kristo","Christ","Bible","","Bible",""],["Yesu Kristo","Jesus Christ","Bible","","Bible",""],["Uwumbɔr aagbaŋ","God's book / the Bible","Bible","Title of the Likpakpaln Bible","Bible",""],["Kigbaŋ","book","Bible","","Bible",""],["Binib","people","Bible","","Bible",""],["Dulnyaa","world / earth","Bible","","Bible",""],["Paacham","heaven","Bible","","Bible",""],["Uwumbɔr aanaan","God's kingdom","Bible","","Bible",""],["Tibɔnyaan","good news","Bible","","Bible",""],["Mpɔɔn","power / strength","Bible","","Bible",""],["Waadidiliib","his disciples","Bible","","Bible",""],["Kinipaak","crowd","Bible","","Bible",""],["Matiu","Matthew","Bible","Bible book name","Bible",""],["Mak","Mark","Bible","Bible book name","Bible",""],["Luk","Luke","Bible","Bible book name","Bible",""],["Jɔnn","John","Bible","Bible name","Bible",""],["Piita","Peter","Bible","","Bible",""],["Pɔɔl","Paul","Bible","","Bible",""],["Mari","Mary","Bible","","Bible",""],["Josef","Joseph","Bible","","Bible",""],["Jerusalem","Jerusalem","Bible","","Bible",""],["Galilee","Galilee","Bible","","Bible",""],["Babiloŋ","Babylon","Bible","","Bible",""],["Tite Uwumbɔr","Our Father (God)","Bible","Lord's Prayer","Bible",""],["cha saanaan dan","Thy kingdom come","Bible","Lord's Prayer","Bible",""],["Tiin timi din aawiin aajikaar","Give us today our daily bread","Bible","Lord's Prayer","Bible",""],["Cha timi aatunwanbir pinn timi","Forgive us our sins","Bible","Lord's Prayer","Bible",""],["Taa cha ti kan ntɔŋ","Lead us not into temptation","Bible","Lord's Prayer","Bible",""],["Uwumbɔr aanyoor bi bi pu","God's blessing is on them","Bible","Beatitudes (Matthew 5)","Bible",""],["Mbɔɔti / Mbo","Hello / Greetings","Greetings","A widely used everyday greeting; tone and spelling vary slightly across Konkomba communities.","Baasari","mm-BAW-tee / mm-BOH"],["N-kpakpaan, ni bu ni ki?","Good morning, how did you wake up?","Greetings","Traditional morning inquiry asking about the well-being of the household.","Baasari","n-kpah-KPAHN, nee boo nee kee"],["A bu ni ki?","How are you?","Greetings","Friendly singular check-in used in daily conversation.","Baasari","ah boo nee kee"],["M bi laafee","I am well / I am in peace","Greetings","Common response expressing good health and peace (\"laafee\").","Baasari","mm bee lah-FEH"],["Ni mɔmɔk, ti puur","Welcome to everyone","Greetings","Warm hospitality greeting when receiving guests or visitors.","Baasari","nee maw-MAWK, tee poor"],["Ni tii m pa","Thank you","Courtesy","Everyday expression of gratitude; elders are addressed respectfully.","Baasari","nee tee mm pah"],["Uwumbɔr ŋa liŋal","Thank you very much (May God bless you)","Courtesy","Deep gratitude invoking Uwumbɔr (God), widely used in formal and community settings.","Baasari","oo-woom-BAWR ngah lee-ngahl"],["Gaafara","Excuse me / Sorry","Courtesy","Polite pardon used across northern Ghana when passing or apologizing.","Baasari","gah-fah-RAH"],["Ti kan ki gbaa","We will see each other again","Courtesy","Parting phrase emphasizing continued relationship rather than a final goodbye.","Baasari","tee kahn kee gbah"],["Ba li yin aa?","What is your name?","Conversation","Direct question used when first meeting someone.","Baasari","bah lee yeen ah"],["M yin ...","My name is ...","Conversation","Replace the ellipsis with your name.","Baasari","mm yeen ..."],["M gɔr Likpakpaln","I understand Konkomba (Likpakpaln)","Conversation","Likpakpaln is the autonym of the Konkomba language.","Baasari","mm gawr lee-kpah-kpahln"],["M ban m bɔr Likpakpaln","I want to learn Konkomba","Conversation","Useful opener for learners and language-preservation apps.","Baasari","mm bahn mm bawr lee-kpah-kpahln"],["A yaab bi laafee?","Is your family well?","Community","Asking about someone’s household is a central sign of respect in Bikpakpaam culture.","Baasari","ah yahb bee lah-FEH"],["Ti laafee puur","Peace be with us all","Community","Used when opening gatherings, community meetings, and radio broadcasts.","Baasari","tee lah-FEH poor"]];
 const RANK={Taught:0,Bible:1,Online:2,Baasari:3};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -472,7 +476,8 @@ function offlineAnswer(text){
   if(/good morning/.test(n0))return "Adoon. Good morning. Ni bi men?";
   if(n0==="ani nwiin"||/good afternoon/.test(n0))return "Ani Nwiin. Good afternoon. Ni bi men?";
   if(n0==="kijook pua"||n0==="ani kijook"||/good evening/.test(n0))return "Kijook pua. Good evening. Ni bi men?";
-  if(/how are you|ni bi men|awuin bi men|ngen baa|a puaa/.test(n0))return "Lafe bi. I am fine. Ni bi men?";
+  if(n0==="ni soor")return "Ni soor — I am better. I am glad you are better. Ani Litunl.";
+  if(/how are you|ni bi men|awuin bi men|ngen baa|a puaa/.test(n0))return "Lafe bi. I am fine. Ni bi men? You can reply Lafe bi, or Ni soor — I am better.";
   if(/^(i am fine|i m fine|lafe bi|ngen bi|ngem bi|i am well|i am okay|i am ok)$/.test(n0))
     return "Lafe bi. I am glad you are fine"+(userName?", "+userName:"")+". What shall we learn today?";
   if(n0==="ani nsen"||n0==="welcome")return "Ani Nsen. Welcome.";
@@ -516,6 +521,7 @@ function offlineAnswer(text){
 /* Voice: phonetic respelling for speech only; display spelling never changes. */
 function cleanSpeechText(t){return String(t||"").replace(/<[^>]*>/g," ").replace(/\s+/g," ").trim();}
 const PHONETIC_PHRASES=[
+ ["ni soor","nee sohr"],
  ["uwumbor ncheen si","oo-woom-bor n-cheen see"],
  ["nban ke n-yor si uninpu","n-bahn keh n-yor see oo-neen-poo"],
  ["nban ke n-yor si upii","n-bahn keh n-yor see oo-pee"],
@@ -615,24 +621,118 @@ function phoneticSpeechText(t){
 function phonetic(text){return phoneticSpeechText(text);}
 function pickVoice(voices){
   if(!voices||!voices.length)return null;
-  const prefs=["en-gh","en-gb","en-us","en-ng","en"];
-  for(const pref of prefs){
-    const v=voices.find(v=>String(v.lang||"").toLowerCase().replace("_","-")===pref)||voices.find(v=>String(v.lang||"").toLowerCase().replace("_","-").startsWith(pref+"-"));
-    if(v)return v;}
-  return voices.find(v=>v.default)||voices[0];}
+  // Prefer a voice that actually exists on the phone (localService) and is
+  // the device default, in en-US/en-GB. Forcing en-GH when no such voice is
+  // installed makes Android Chrome stay silent, so it is never forced.
+  let best=null,bestScore=-1;
+  for(const v of voices){
+    const lang=String(v.lang||"").toLowerCase().replace("_","-");
+    let score=0;
+    if(lang.startsWith("en"))score+=100;
+    if(v.localService)score+=40;
+    if(v.default)score+=30;
+    if(lang==="en-us")score+=20;
+    else if(lang==="en-gb")score+=18;
+    else if(lang.startsWith("en-"))score+=5;
+    if(score>bestScore){bestScore=score;best=v;}
+  }
+  return best;}
 let chosenVoice=null;
 function loadVoices(){try{chosenVoice=pickVoice(speechSynthesis.getVoices());}catch(e){}}
+let voiceRepliesOn=true;
+try{voiceRepliesOn=localStorage.getItem("konkomba-voice")!=="off";}catch(e){}
+let activeUtterances=[],speechResumeTimer=null,speechSeq=0;
+function setChatHint(t){const h=$("chatHint");if(h)h.textContent=t;}
+function stopSpeechResume(){if(speechResumeTimer){clearInterval(speechResumeTimer);speechResumeTimer=null;}}
+function startSpeechResume(){
+  stopSpeechResume();
+  // Android Chrome can pause long speech; nudging resume() keeps it going.
+  speechResumeTimer=setInterval(()=>{
+    try{
+      if(speechSynthesis.speaking||speechSynthesis.pending)speechSynthesis.resume();
+      else stopSpeechResume();
+    }catch(e){stopSpeechResume();}
+  },4000);}
+function chunkSpeech(text){
+  const chunks=[];let cur="";
+  const push=()=>{if(cur.trim())chunks.push(cur.trim());cur="";};
+  for(const sentence of String(text).split(/(?<=[.!?])\s+/)){
+    if(sentence.length>180){
+      push();
+      for(const word of sentence.split(/\s+/)){
+        if((cur+" "+word).trim().length>180)push();
+        cur=(cur+" "+word).trim();
+      }
+      push();
+    }else if((cur+" "+sentence).trim().length>180){
+      push();cur=sentence;
+    }else{
+      cur=(cur+" "+sentence).trim();
+    }
+  }
+  push();
+  return chunks.length?chunks:[String(text)];}
 function speak(text){
   const clean=cleanSpeechText(text);
   if(!clean)return;
-  if(!("speechSynthesis" in window)){$("chatHint").textContent="Voice is not supported in this browser. Try Chrome.";return;}
-  try{speechSynthesis.cancel();speechSynthesis.resume();}catch(e){}
+  if(!("speechSynthesis" in window)){setChatHint("Voice is not supported in this browser. Try Chrome.");return;}
+  const seq=++speechSeq;
   loadVoices();
-  const u=new SpeechSynthesisUtterance(phoneticSpeechText(clean));
-  u.rate=0.82;u.pitch=1;u.volume=1;
-  if(chosenVoice){u.voice=chosenVoice;u.lang=chosenVoice.lang||"en-GB";}else u.lang="en-GB";
-  setTimeout(()=>{try{speechSynthesis.speak(u);}catch(e){}},70);
+  const wasSpeaking=!!(speechSynthesis.speaking||speechSynthesis.pending);
+  if(wasSpeaking){try{speechSynthesis.cancel();}catch(e){}}
+  const chunks=chunkSpeech(phoneticSpeechText(clean));
+  activeUtterances=chunks.map(chunk=>{
+    const u=new SpeechSynthesisUtterance(chunk);
+    u.rate=0.82;u.pitch=1;u.volume=1;
+    if(chosenVoice){u.voice=chosenVoice;u.lang=chosenVoice.lang||"en-US";}
+    else u.lang="en-US";
+    u.onstart=()=>{if(seq===speechSeq){setChatHint("Speaking...");startSpeechResume();}};
+    u.onend=()=>{
+      activeUtterances=activeUtterances.filter(x=>x!==u);
+      if(seq===speechSeq&&!activeUtterances.length&&!speechSynthesis.speaking&&!speechSynthesis.pending){
+        stopSpeechResume();setChatHint("Voice finished.");
+      }};
+    u.onerror=e=>{
+      activeUtterances=activeUtterances.filter(x=>x!==u);
+      if(seq!==speechSeq)return;
+      if(e&&(e.error==="interrupted"||e.error==="canceled"))return;
+      stopSpeechResume();
+      setChatHint("Voice could not play"+(e&&e.error?" ("+e.error+")":"")+". Check media volume, then tap Listen again.");
+    };
+    return u;
+  });
+  const enqueue=()=>{
+    if(seq!==speechSeq)return;
+    try{
+      speechSynthesis.resume();
+      for(const u of activeUtterances)speechSynthesis.speak(u);
+    }catch(e){setChatHint("Voice could not start. Tap Listen again.");}
+  };
+  // Speak synchronously inside the tap handler so Android Chrome keeps the
+  // user-gesture permission. Only wait briefly if cancelling old speech.
+  if(wasSpeaking)setTimeout(enqueue,60);
+  else enqueue();
 }
+function updateVoiceToggle(){
+  const b=$("voiceToggle");if(!b)return;
+  b.classList.toggle("off",!voiceRepliesOn);
+  b.setAttribute("aria-pressed",voiceRepliesOn?"true":"false");
+  b.setAttribute("aria-label",voiceRepliesOn?"Voice replies on":"Voice replies off");
+}
+updateVoiceToggle();
+$("voiceToggle").onclick=()=>{
+  voiceRepliesOn=!voiceRepliesOn;
+  try{localStorage.setItem("konkomba-voice",voiceRepliesOn?"on":"off");}catch(e){}
+  updateVoiceToggle();
+  if(voiceRepliesOn){
+    setChatHint("Voice replies on.");
+    speak("Voice on.");
+  }else{
+    speechSeq++;activeUtterances=[];stopSpeechResume();
+    try{speechSynthesis.cancel();}catch(e){}
+    setChatHint("Voice replies off. Listen buttons still work.");
+  }
+};
 if("speechSynthesis" in window){loadVoices();if(typeof speechSynthesis.addEventListener==="function")speechSynthesis.addEventListener("voiceschanged",loadVoices);else speechSynthesis.onvoiceschanged=loadVoices;}
 /* Navigation: Chat home alone; everything else grouped under Tools */
 function showView(name){
@@ -670,7 +770,7 @@ $("backendSave").onclick=async()=>{
 };
 /* Chat */
 const history=[];
-function addMsg(text,who){
+function addMsg(text,who,opts){
   if(who==="ai")text=cleanReply(text);
   const d=document.createElement("div");d.className="msg "+who;
   d.innerHTML=esc(text)+(who==="ai"?'<div class="meta"><button class="mini listenBtn" type="button">Listen</button><button class="mini copyBtn" type="button">Copy</button></div>':"");
@@ -678,7 +778,9 @@ function addMsg(text,who){
     d.querySelector(".listenBtn").onclick=()=>speak(text);
     d.querySelector(".copyBtn").onclick=e=>{if(navigator.clipboard)navigator.clipboard.writeText(text);e.target.textContent="Copied";setTimeout(()=>e.target.textContent="Copy",1400);};
   }
-  $("chatbox").appendChild(d);$("chatbox").scrollTop=$("chatbox").scrollHeight;return d;
+  $("chatbox").appendChild(d);$("chatbox").scrollTop=$("chatbox").scrollHeight;
+  if(who==="ai"&&opts&&opts.speak&&voiceRepliesOn&&text)speak(text);
+  return d;
 }
 addMsg("Adoon. Welcome to Konkomba AI. Ask me in Likpakpaln or English.","ai");
 const SUGGEST=["Adoon","How do you say thank you?","Ni bi men?","Teach me numbers","Teach me family","Quiz me","Uwumbor"];
@@ -690,17 +792,17 @@ async function sendChat(){
   $("sendBtn").disabled=true;$("chatHint").textContent="";
   /* Quiz, teach, correction and name memory always run locally: exact and instant. */
   if(quizState||/^(quiz me|start quiz|quiz|teach:|correct( me)?[: ]|my name is |what is my name)/i.test(text)){
-    wait.remove();const reply=offlineAnswer(text);addMsg(reply,"ai");
+    wait.remove();const reply=offlineAnswer(text);addMsg(reply,"ai",{speak:true});
     history.push({role:"assistant",content:reply});
     $("sendBtn").disabled=false;$("chatInput").focus();return;
   }
   try{
     const data=await api("/api/chat",{method:"POST",body:JSON.stringify({messages:history.slice(-12)})});
-    wait.remove();const reply=cleanReply(data.reply);addMsg(reply,"ai");
+    wait.remove();const reply=cleanReply(data.reply);addMsg(reply,"ai",{speak:true});
     history.push({role:"assistant",content:reply});
   }catch(err){
     wait.remove();const reply=offlineAnswer(text);
-    addMsg(reply,"ai");
+    addMsg(reply,"ai",{speak:true});
     history.push({role:"assistant",content:reply});
     checkHealth();
   }finally{$("sendBtn").disabled=false;$("chatInput").focus();}
@@ -709,15 +811,52 @@ $("sendBtn").onclick=sendChat;
 $("chatInput").addEventListener("input",e=>{e.target.style.height="auto";e.target.style.height=Math.min(e.target.scrollHeight,120)+"px";});
 $("chatInput").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendChat();}});
 /* Mic */
-$("micBtn").onclick=()=>{
+function startMic(lang,triedFallback){
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(!SR){$("chatHint").textContent="Microphone speech is not supported here. Open this page in Chrome and allow the microphone.";return;}
-  const rec=new SR();rec.lang="en-GB";rec.interimResults=true;
-  $("micBtn").classList.add("live");$("chatHint").textContent="Listening... speak now.";
-  rec.onresult=e=>{let t="";for(const r of e.results)t+=r[0].transcript;$("chatInput").value=t;$("chatHint").textContent="Hearing: "+t;};
-  rec.onerror=e=>{$("chatHint").textContent="Microphone error: "+e.error+". Allow microphone permission and try again.";};
-  rec.onend=()=>{$("micBtn").classList.remove("live");if($("chatInput").value.trim())sendChat();};
-  try{rec.start();}catch(err){$("micBtn").classList.remove("live");}
+  if(!SR){setChatHint("Microphone speech is not supported here. Open this page in Chrome and allow the microphone.");return;}
+  const rec=new SR();rec.lang=lang;rec.interimResults=true;rec.maxAlternatives=1;
+  let fatal=false,retrying=false;
+  $("micBtn").classList.add("live");setChatHint("Listening... speak now.");
+  rec.onresult=e=>{let t="";for(const r of e.results)t+=r[0].transcript;$("chatInput").value=t;setChatHint("Hearing: "+t);};
+  rec.onerror=e=>{
+    const err=e&&e.error?e.error:"unknown";
+    if((err==="language-not-supported"||err==="language-not-available")&&!triedFallback){
+      retrying=true;
+      setChatHint("That language is not supported here. Trying English (UK)...");
+      try{rec.stop();}catch(x){}
+      setTimeout(()=>startMic("en-GB",true),120);
+      return;
+    }
+    fatal=true;
+    if(err==="not-allowed"||err==="service-not-allowed"){
+      setChatHint("Microphone permission was blocked. Allow microphone for this site in Chrome settings, then tap the mic again.");
+    }else if(err==="no-speech"){
+      setChatHint("I did not hear anything. Tap the mic and speak close to the phone.");
+    }else if(err==="audio-capture"){
+      setChatHint("No microphone was found. Check the phone microphone and try again.");
+    }else if(err==="network"){
+      setChatHint("Speech recognition needs internet here. Check your connection and try again.");
+    }else if(err==="aborted"){
+      setChatHint("Listening stopped. Tap the mic to try again.");
+    }else{
+      setChatHint("Microphone error: "+err+". Allow microphone permission and try again.");
+    }
+  };
+  rec.onend=()=>{
+    if(retrying)return;
+    $("micBtn").classList.remove("live");
+    if(!fatal&&$("chatInput").value.trim())sendChat();
+  };
+  try{rec.start();}catch(err){
+    $("micBtn").classList.remove("live");
+    setChatHint("Microphone could not start. Tap the mic again and allow permission.");
+  }
+}
+$("micBtn").onclick=()=>{
+  speechSeq++;activeUtterances=[];stopSpeechResume();
+  try{if("speechSynthesis" in window)speechSynthesis.cancel();}catch(e){}
+  $("chatInput").value="";
+  startMic("en-GH",false);
 };
 /* Translator */
 let toLik=true;

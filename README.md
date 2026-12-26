@@ -19,17 +19,17 @@ founder of Spibody Digitalz Hub. Slogan: *Building from scratch.*
   Gemini key; free conversation uses Gemini when configured and the
   dictionary engine otherwise.
 - **Translator** — English to Likpakpaln and back, dictionary-true.
-- **Phrasebook** — all 286 entries embedded in the page, works fully
+- **Phrasebook** — all 287 entries embedded in the page, works fully
   offline, search plus category and source filters.
 - **API Explorer** — run live requests against the backend, see JSON.
 - **Integrate** — deploy steps and curl / JavaScript / Go snippets.
 - **Go backend** in `api/` — standard library only, zero dependencies.
 
-## The dictionary: 286 entries, honest sources
+## The dictionary: 287 entries, honest sources
 
 | Source | Count | Meaning |
 |---|---|---|
-| Taught | 202 | Taught directly by Nignantoni, a native speaker. The authority. |
+| Taught | 203 | Taught directly by Nignantoni, a native speaker. The authority. |
 | Bible | 31 | Likpakpaln Bible vocabulary, credited below. |
 | Online | 38 | Credited public sources, listed below. |
 | Baasari | 15 | A different dialect. Always labelled, never mixed silently. |
