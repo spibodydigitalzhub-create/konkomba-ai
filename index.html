@@ -5,7 +5,15 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Konkomba AI — Likpakpaln Voice AI</title>
 <meta name="description" content="Chat, translate and learn Likpakpaln (Konkomba).">
-<meta name="theme-color" content="#07030d">
+<meta name="theme-color" id="themeColor" content="#07030d">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Konkomba AI">
+<script>(function(){try{var t=localStorage.getItem("konkomba-theme")||"auto";var dark=t==="dark"||(t==="auto"&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.dataset.theme=dark?"dark":"light";document.documentElement.dataset.themeChoice=t;var m=document.getElementById("themeColor");if(m)m.setAttribute("content",dark?"#07030d":"#ffffff");}catch(e){document.documentElement.dataset.theme="dark";}})();</script>
 <style>
 :root{--bg:#07030d;--panel:#10081d;--panel2:#170b2a;--line:#2b1747;--line2:#3b2160;--violet:#7c3aed;--violet2:#a78bfa;--violet3:#4c1d95;--white:#fff;--muted:#c4b5d9;--dim:#b3a1d1;--good:#34d399;--bad:#f87171;--shadow:0 18px 50px rgba(0,0,0,.45)}
 *{box-sizing:border-box}
@@ -228,25 +236,99 @@ nav.bottomnav{display:none}
 }
 input,select,textarea{font-size:16px}.entry .lk{overflow-wrap:anywhere}pre{max-width:100%}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== Clean chat redesign: GPT-style shell, drawer, themes ===== */
+:root{--text:#fff;--surface:rgba(16,8,29,.75);--surface2:rgba(23,11,42,.92);--input:#0b0516;--card1:rgba(29,15,56,.96);--card2:rgba(16,8,29,.96);--hover:#fff}
+html[data-theme="light"]{--bg:#ffffff;--panel:#f6f2fc;--panel2:#efe8fb;--line:#e6dbf6;--line2:#d3c2f2;--violet:#7c3aed;--violet2:#6d28d9;--violet3:#4c1d95;--white:#17102a;--text:#17102a;--muted:#574b73;--dim:#71648f;--surface:rgba(246,242,252,.9);--surface2:rgba(255,255,255,.96);--input:#ffffff;--card1:#ffffff;--card2:#f6f2fc;--hover:#17102a;--shadow:0 18px 50px rgba(76,29,149,.14)}
+html[data-theme="light"] body{background:radial-gradient(1000px 560px at 85% -12%,#ede4fd 0,transparent 60%),radial-gradient(760px 460px at -12% 18%,#f3edfd 0,transparent 55%),var(--bg);color:var(--text)}
+html[data-theme="light"] .msg.ai{color:#241740}
+html[data-theme="light"] .msg.me{color:#fff}
+html[data-theme="light"] .composer textarea{color:var(--text)}
+html[data-theme="light"] textarea,html[data-theme="light"] input[type=text],html[data-theme="light"] input[type=email],html[data-theme="light"] input[type=password],html[data-theme="light"] input[type=search],html[data-theme="light"] input[type=url],html[data-theme="light"] select{background:var(--input);color:var(--text)}
+html[data-theme="light"] .out{background:var(--input);color:var(--text)}
+html[data-theme="light"] .tool,html[data-theme="light"] .entry,html[data-theme="light"] .ep,html[data-theme="light"] .setcard{background:linear-gradient(165deg,var(--card1),var(--card2));color:var(--text)}
+html[data-theme="light"] .ep code,html[data-theme="light"] .authority b,html[data-theme="light"] ol.steps b{color:var(--text)}
+html[data-theme="light"] pre{background:#17102a;color:#ede9fe}
+html[data-theme="light"] .authcard{background:linear-gradient(165deg,#ffffff,#f6f2fc);color:var(--text)}
+html[data-theme="light"] .authtabs{background:#efe8fb}
+html[data-theme="light"] .authmsg.info{color:#3b1470}
+html[data-theme="light"] .mini,html[data-theme="light"] .chip{background:var(--surface);color:var(--muted)}
+html[data-theme="light"] .mini:hover,html[data-theme="light"] .chip:hover{color:var(--text)}
+html[data-theme="light"] .back,html[data-theme="light"] .authclose{background:var(--panel);color:var(--text)}
+html[data-theme="light"] .btn.ghost{color:var(--text)}
+html[data-theme="light"] .b-Taught{color:#4c1d95}
+body{display:block}
+main{height:100dvh}
+.chathead{padding:12px 16px 4px;max-width:820px}
+.brandwrap{display:flex;align-items:center;gap:10px;min-width:0}
+.brandlogo{width:34px;height:34px;border-radius:10px;flex:none}
+.chathead .brand{font-size:16px;font-weight:900;white-space:nowrap}
+.chathead .brand small{display:none}
+.iconbtn{width:42px;height:42px;flex:none;border-radius:50%;border:0;background:transparent;color:var(--text);display:grid;place-items:center;transition:background .15s ease}
+.iconbtn svg{width:21px;height:21px}
+.iconbtn:hover{background:var(--panel2)}
+.iconbtn .avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(145deg,var(--violet),var(--violet3));color:#fff;display:grid;place-items:center;font-size:12px;font-weight:950}
+.chatbox{padding-top:14px}
+.msg.ai{padding-left:0}
+.msg.ai::before,.msg.ai::after{display:none}
+.msg .meta{opacity:0;pointer-events:none;transition:opacity .15s ease;margin-top:6px;gap:4px}
+.msg.ai:hover .meta,.msg.ai:focus-within .meta,.msg.ai.show-actions .meta{opacity:1;pointer-events:auto}
+.msg.ai.latest .meta{opacity:.55;pointer-events:auto}
+.msg.ai.latest:hover .meta{opacity:1}
+.mini.icononly{width:34px;height:34px;min-height:34px;padding:0;border:0;background:transparent;border-radius:50%;display:grid;place-items:center;color:var(--dim)}
+.mini.icononly svg{width:16px;height:16px}
+.mini.icononly:hover{background:var(--panel2);color:var(--text);transform:none}
+.empty{margin:auto;text-align:center;padding:24px 12px;max-width:520px}
+.empty img{width:64px;height:64px;border-radius:18px;margin:0 auto 16px;display:block}
+.empty h2{font-size:26px;margin:0 0 8px}
+.empty p{color:var(--muted);margin:0;font-size:15px}
+.composer{background:var(--surface2);border-radius:999px;padding:6px 6px 6px 10px}
+.composer textarea{padding:10px 4px;min-height:42px}
+.mic{border:0;width:42px;height:42px;color:var(--muted)}
+.mic:hover{color:var(--text);background:var(--panel2)}
+.send{width:42px;height:42px;background:var(--text);color:var(--bg);box-shadow:none}
+html[data-theme="dark"] .send{background:#fff;color:#07030d}
+html[data-theme="light"] .send{background:#17102a;color:#fff}
+.hint{min-height:0}
+.hint:empty{display:none}
+/* Drawer */
+.scrim{position:fixed;inset:0;background:rgba(4,1,10,.55);backdrop-filter:blur(4px);z-index:80;opacity:0;pointer-events:none;transition:opacity .2s ease}
+.scrim.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100dvh;width:min(340px,88vw);z-index:90;background:var(--panel);border-left:1px solid var(--line);box-shadow:var(--shadow);transform:translateX(105%);transition:transform .25s cubic-bezier(.22,.8,.3,1);display:flex;flex-direction:column;padding:16px 14px calc(16px + env(safe-area-inset-bottom));overflow:auto}
+.drawer.open{transform:none}
+.drawerhead{display:flex;align-items:center;gap:10px;padding:2px 4px 14px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.drawerhead img{width:36px;height:36px;border-radius:11px}
+.drawerhead b{font-size:16px;font-weight:950}
+.drawerhead span{display:block;color:var(--muted);font-size:12px;font-weight:750}
+.drawer h4{font-size:11px;font-weight:950;letter-spacing:.15em;text-transform:uppercase;color:var(--dim);margin:16px 6px 7px}
+.ditem{width:100%;display:flex;align-items:center;gap:12px;text-align:left;background:transparent;border:0;color:var(--text);border-radius:14px;padding:12px 10px;font-weight:850;font-size:15px}
+.ditem svg{width:20px;height:20px;flex:none;color:var(--muted)}
+.ditem:hover,.ditem.active{background:var(--panel2)}
+.ditem .sub2{margin-left:auto;color:var(--dim);font-size:12.5px;font-weight:800}
+.daccount{display:flex;align-items:center;gap:12px;background:var(--panel2);border:1px solid var(--line);border-radius:18px;padding:13px}
+.daccount .avatar{width:44px;height:44px;flex:none;border-radius:50%;background:linear-gradient(145deg,var(--violet),var(--violet3));color:#fff;display:grid;place-items:center;font-weight:950}
+.daccount b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.daccount span{color:var(--muted);font-size:12.5px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.seg{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:4px;margin:0 2px}
+.seg button{border:0;background:transparent;color:var(--muted);border-radius:10px;padding:9px 4px;font-weight:900;font-size:13px}
+.seg button.active{background:linear-gradient(160deg,var(--violet),var(--violet3));color:#fff}
+.switch{margin-left:auto;width:48px;height:28px;border-radius:999px;background:var(--line2);position:relative;flex:none;transition:background .15s ease}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .15s ease}
+.ditem[aria-pressed="true"] .switch{background:var(--violet)}
+.ditem[aria-pressed="true"] .switch::after{transform:translateX(20px)}
+.dnote{color:var(--dim);font-size:12.5px;line-height:1.55;margin:8px 6px 0}
+@media(max-width:900px){.chathead{padding:10px 12px 2px}.composerwrap{padding:0 12px calc(10px + env(safe-area-inset-bottom))}}
 </style>
 </head>
 <body>
-<nav class="rail" aria-label="Primary">
-<div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></svg></div>
-<button class="railbtn navbtn active" data-nav="chat" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></svg><span>Chat</span></button>
-<button class="railbtn navbtn" data-nav="tools" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg><span>Tools</span></button>
-<div class="spacer"></div>
-<span class="dot" id="railDot" title="Backend status"></span>
-</nav>
 <main>
 <section class="view active" id="view-chat">
-<div class="chathead"><div class="brand">Konkomba AI<small>Likpakpaln Voice AI</small></div><div class="head-actions"><button class="newchatbtn" id="newChatBtn" type="button" hidden aria-label="New chat" title="New chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span class="nclabel">New chat</span></button><button class="signinbtn" id="authBtn" type="button" aria-label="Sign in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg><span>Sign in</span></button><button class="voicetoggle" id="voiceToggle" type="button" aria-pressed="true" aria-label="Voice replies on" title="Voice replies"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4Z"/><path class="waves" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9.5 9.5 0 0 1 0 13"/><path class="slash" d="m16 9 5 6M21 9l-5 6"/></svg></button></div></div>
+<div class="chathead"><div class="brandwrap"><img class="brandlogo" src="/logo.svg" alt="" width="34" height="34"><div class="brand">Konkomba AI</div></div><div class="head-actions"><button class="iconbtn" id="newChatBtn" type="button" aria-label="New chat" title="New chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button><button class="iconbtn" id="menuBtn" type="button" aria-label="Menu" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div></div>
 <div class="chatbox" id="chatbox" role="log" aria-label="Conversation" aria-live="polite"></div>
-<div class="chips" id="suggestions"></div>
 <div class="composerwrap">
 <div class="composer">
 <button class="mic" id="micBtn" type="button" aria-label="Speak"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 19v3"/></svg></button>
-<textarea id="chatInput" rows="1" aria-label="Message Konkomba AI" placeholder="Message Konkomba AI in Likpakpaln or English"></textarea>
+<textarea id="chatInput" rows="1" aria-label="Message Konkomba AI" placeholder="Message Konkomba AI"></textarea>
 <button class="send" id="sendBtn" type="button" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 </div>
 <div class="hint" id="chatHint" role="status" aria-live="polite"></div>
@@ -378,10 +460,40 @@ console.log(data.translation, data.mode);</pre></div>
 </div>
 </div></section>
 </main>
+
+<div class="scrim" id="drawerScrim" hidden></div>
+<aside class="drawer" id="drawer" aria-label="Menu" aria-hidden="true" inert>
+<div class="drawerhead"><img src="/logo.svg" alt="" width="36" height="36"><div><b>Konkomba AI</b><span>Likpakpaln Voice AI</span></div><button class="iconbtn" id="drawerClose" type="button" aria-label="Close menu" style="margin-left:auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+<div class="daccount"><span class="avatar" id="drawerAvatar" aria-hidden="true">G</span><div style="min-width:0"><b id="drawerName">Guest</b><span id="drawerEmail">Chat as guest, or sign in to save chats.</span></div></div>
+<button class="ditem" id="drawerSignIn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>Sign in<span class="sub2">Save chats</span></button>
+<button class="ditem" id="drawerSignOut" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>Sign out</button>
+<h4>Chat</h4>
+<button class="ditem navbtn active" data-nav="chat" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></svg>Chat</button>
+<button class="ditem" id="drawerNewChat" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>New chat</button>
+<h4>Learn</h4>
+<button class="ditem" data-open="translator" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg>Translator</button>
+<button class="ditem" data-open="phrasebook" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>Phrasebook<span class="sub2">287 words</span></button>
+<h4>Build</h4>
+<button class="ditem" data-open="api" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>API Explorer</button>
+<button class="ditem" data-open="integrate" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>Integrate</button>
+<button class="ditem navbtn" data-nav="tools" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>All tools</button>
+<h4>App</h4>
+<button class="ditem" data-open="settings" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></svg>Settings<span class="sub2" id="drawerStatus">Checking</span></button>
+<button class="ditem" id="voiceToggle" type="button" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9.5 9.5 0 0 1 0 13"/></svg>Voice replies<span class="switch" aria-hidden="true"></span></button>
+<h4>Theme</h4>
+<div class="seg" role="group" aria-label="Theme">
+<button type="button" data-theme-choice="auto">Auto</button>
+<button type="button" data-theme-choice="light">Light</button>
+<button type="button" data-theme-choice="dark">Dark</button>
+</div>
+<button class="ditem" id="installBtn" type="button" hidden style="margin-top:14px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 11l5 5 5-5M4 21h16"/></svg>Install app</button>
+<p class="dnote" id="installHint" hidden></p>
+<p class="dnote">By Nignantoni Nathaniel Ntefuni, Spibody Digitalz Hub. Building from scratch.</p>
+</aside>
 <div class="authoverlay" id="authOverlay" hidden>
 <div class="authcard" role="dialog" aria-modal="true" aria-labelledby="authTitle">
 <button class="authclose" id="authClose" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-<div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></svg></div>
+<img class="brandlogo" src="/logo.svg" alt="" width="48" height="48" style="width:48px;height:48px;border-radius:14px;margin-bottom:14px">
 <h2 id="authTitle">Welcome back</h2>
 <p class="sub" id="authSub">Sign in to save your conversations and continue on any device.</p>
 <div class="authmsg" id="authMsg" role="status" aria-live="polite"></div>
@@ -399,10 +511,6 @@ console.log(data.translation, data.mode);</pre></div>
 <p class="authnote">Guest chat always works without an account. Accounts only save your conversations, protected so only you can read them.</p>
 </div>
 </div>
-<nav class="bottomnav" aria-label="Mobile">
-<button class="railbtn navbtn active" data-nav="chat" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></svg><span>Chat</span></button>
-<button class="railbtn navbtn" data-nav="tools" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg><span>Tools</span></button>
-</nav>
 <script>
 "use strict";
 const DICT=[["Adoon / Ndoo pua","Good morning","Greetings","","Taught",""],["Ani Nwiin","Good afternoon","Greetings","","Taught",""],["Kijook pua / Ani Kijook","Good evening","Greetings","","Taught",""],["Ngen baa?","Are you fine? / Is there sleep?","Greetings","Ngen = sleep","Taught",""],["Ngen","sleep","Greetings","","Taught",""],["Ngen jo mi","I am feeling sleepy","Greetings","","Taught",""],["Lafe bi","There is health / I am fine","Greetings","Reply to a greeting","Taught",""],["Ngen bi","I'm fine","Greetings","Variant reply to a greeting, alongside Lafe bi","Taught",""],["Ngem bi","I'm fine","Greetings","Variant reply to a greeting, alongside Lafe bi","Taught",""],["A puaa?","Are you fine? / Are you okay?","Greetings","","Taught",""],["Ni bi men / Awuin bi men","How are you?","Greetings","Awuin = your body (A-wu-in). Literally: how is your body?","Taught",""],["Ni soor","better / I am better","Greetings","Reply when asked Ni bi men (how are you)","Taught","nee sohr"],["Awuin","your body","Greetings","Pronounced A-wu-in","Taught",""],["Ani Litunl","Thank you","Greetings","Pronounced li-tu-nl","Taught",""],["Ani Nsen","Welcome","Greetings","","Taught",""],["Uwumbor Ncheen si","Goodbye","Greetings","Literally: May God accompany you","Taught",""],["Ngangn si","Please","Greetings","Pronounced n-gan-gn si","Taught",""],["Gafrra / Gafara","Sorry","Greetings","Pronunciation varies among Konkombas","Taught",""],["mm / ehn (sound)","Yes","Greetings","A sound, not a written word","Taught",""],["nn nn (sound) / Debii","No","Greetings","A sound; Debii adopted from Twi","Taught",""],["Uwumbor","God","Greetings","","Taught",""],["N-nah","my mother","Family","","Taught",""],["Anah","your mother","Family","","Taught",""],["Ntii","my father","Family","","Taught",""],["Atii","your father","Family","","Taught",""],["Nbeel / Nbel","my brother","Family","","Taught",""],["Abel","your brother","Family","","Taught",""],["N-ninpken","my sister","Family","","Taught",""],["Aninkpen","your sister","Family","","Taught",""],["Uja / Uninja","man","Family","","Taught",""],["Upii / Uninpu","woman","Family","","Taught",""],["N-yaja","my grandfather","Family","","Taught",""],["Yaja","grandfather","Family","","Taught",""],["Ayaja","your grandpa","Family","","Taught",""],["N-yah","my grandmother","Family","","Taught",""],["Ayah","your grandma","Family","","Taught",""],["Ubu","child / kid","Family","","Taught",""],["Njo / Njua","my friend","Family","","Taught",""],["Ajua","your friend","Family","","Taught",""],["Jo / Jua","friend","Family","","Taught",""],["nbaa","1","Numbers","","Taught",""],["nle","2","Numbers","","Taught",""],["ntaa","3","Numbers","","Taught",""],["n-naa","4","Numbers","","Taught",""],["ngmoo","5","Numbers","","Taught",""],["nluu","6","Numbers","","Taught",""],["nluil","7","Numbers","","Taught",""],["n-niin","8","Numbers","","Taught",""],["nwe","9","Numbers","","Taught",""],["kipik / kipuik","10","Numbers","","Taught",""],["kipuik ni ubaa","11","Numbers","","Taught",""],["kipuik ni bile","12","Numbers","","Taught",""],["kipuik ni bitaa","13","Numbers","","Taught",""],["kipuik ni binaa","14","Numbers","","Taught",""],["kipuik ni bigmo","15","Numbers","","Taught",""],["kipuik ni bilu","16","Numbers","","Taught",""],["kipuik ni beluil","17","Numbers","","Taught",""],["kipuik ni biniin","18","Numbers","","Taught",""],["kipuik ni biwe","19","Numbers","","Taught",""],["nmonlku","20","Numbers","","Taught",""],["Sikuul","school","School","","Taught",""],["Sikuul abinbim","school life","School","","Taught",""],["Nbinbim","life","School","","Taught",""],["Ngben","book","School","","Taught",""],["Uwonmol / Umomok","teacher","School","","Taught",""],["Usikuulbu","student","School","","Taught",""],["Bem / Bei","learn","School","","Taught",""],["Kanl / Ken / Kam","read","School","","Taught",""],["Gman / Gmam","write","School","","Taught",""],["Lidichanl","house","School","","Taught",""],["Tijir","food","School","","Taught",""],["N-nyin / N-nyuin","water","School","","Taught",""],["Nla si / Ngee si / N-neen si","I love you","Sentences","","Taught",""],["Bi yin si mein / men / main","What is your name?","Sentences","","Taught",""],["Bi yin mi kee Nathaniel / Mayinbil nsen Nathaniel","My name is Nathaniel","Sentences","","Taught",""],["Achala bu?","Where are you going?","Sentences","","Taught",""],["Ncha sikuul a","I am going to school","Sentences","","Taught",""],["Uwumbor nbin abu / apu","God bless you","Sentences","","Taught",""],["Uwumbor bin","God has blessed","Sentences","","Taught",""],["Yesu a marwin","Merry Christmas","Sentences","","Taught",""],["Usapuan","Lady","People","","Taught",""],["Usen usapuan","She is a lady","Sentences","","Taught",""],["Nla si pam","I love you so much","Sentences","","Taught",""],["Amu la maa?","Do you love me too?","Sentences","","Taught",""],["Ncha church asori","I am going to church","Sentences","","Taught",""],["Nwiin","day","Daily Life","","Taught",""],["Iwiin","days","Daily Life","","Taught",""],["Udin","enemy","People","","Taught",""],["Kiwankuk","animal","Animals","","Taught",""],["Timovnawen","Something coming from bush","Daily Life","","Taught",""],["Ndaan","drink","Daily Life","","Taught",""],["Ugno","Goat","Animals","","Taught",""],["Upi","Sheep","Animals","","Taught",""],["Una","Cow","Animals","","Taught",""],["Ugber","Pig","Animals","","Taught",""],["Nweja","uncle (mother's brother)","Family","","Taught",""],["Ntowa","uncle (father's brother)","Family","","Taught",""],["Nnawa","Aunty (mother's sister)","Family","","Taught",""],["Npuv","Aunty (father's sister)","Family","","Taught",""],["A la kpu","You will die","Sentences","","Taught",""],["Ujov","Fowl","Animals","","Taught",""],["Unayuk","Thief","People","","Taught",""],["Udagov","Prostitute","People","","Taught",""],["Uwanmer","beggar","People","","Taught",""],["Udidiv","follower","People","","Taught",""],["Ufanyur","Smoker","People","","Taught",""],["Lichakiti gen","go and sleep","Sentences","","Taught",""],["Tibunbun","Sickness","Daily Life","","Taught",""],["Nbuin","I am sick","Sentences","","Taught",""],["Nimo","It's sweet / it's fine","Daily Life","","Taught",""],["Nimo pam","It is very sweet","Sentences","","Taught",""],["Apuv","You are old","Sentences","","Taught",""],["A boin","You are dirty","Sentences","","Taught",""],["Nibonbon","black","Colours","","Taught",""],["Nimanman","red","Colours","","Taught",""],["Nikusoon","green","Colours","","Taught",""],["Ndiyuin","yellow","Colours","","Taught",""],["Nkuk","100 / hundred","Numbers","","Taught",""],["Lichur","thousand","Numbers","","Taught",""],["Bisaa","food","Daily Life","","Taught",""],["Ji Tijir","eat food","Daily Life","","Taught",""],["Nmuanor nmuen","Happiness","Daily Life","","Taught",""],["Apoppin","Peace","Daily Life","","Taught",""],["Tijikar","food","Daily Life","","Taught",""],["Tiyikpir","hair","Daily Life","","Taught",""],["Ujikpicher","Barber","People","","Taught",""],["Litunl","work","Daily Life","Ani Litunl = thank you","Taught",""],["Ukosal","Hen","Animals","Female fowl","Taught",""],["Ukoja","He-cock (rooster)","Animals","Male fowl","Taught",""],["Ukulo","fowl / chicken (general name for all)","Animals","General name for all fowl","Taught",""],["Ukoninkpel","Chicken","Animals","","Taught",""],["Nban ke n-yor si uninpu","I want to marry you as my wife","Sentences","","Taught",""],["Nban ke n-yor si upii","I want to marry you as my wife","Sentences","Variant of: Nban ke n-yor si uninpu","Taught",""],["Likul","hoe","Daily Life","Taught variant; online spelling: Likuul","Taught",""],["Unyi","crocodile","Animals","","Taught",""],["Utakpaja","lizard","Animals","","Taught",""],["Npuan","strength","Daily Life","","Taught",""],["Ala mala chala?","Where are you in hurry to?","Sentences","","Taught",""],["Mala","fast / hurry","Daily Life","","Taught",""],["Gna mala","hurry up / be fast","Daily Life","","Taught",""],["Lichinl","yard","Daily Life","","Taught",""],["Lininbasanl","Mercy","Daily Life","","Taught",""],["Ndindan","my Lord","Bible","Taught by Nignantoni","Taught",""],["Ubua","dog","Animals","Taught; online word: Kiboko","Taught",""],["Ubonyindan","someone who likes talking about people's matter","People","","Taught",""],["Chapin","forgiveness","Daily Life","","Taught",""],["Chapin mi","forgive me","Sentences","","Taught",""],["Ayil kaa gnen","you aren't lucky","Sentences","","Taught",""],["Ukpi","someone died","Sentences","","Taught",""],["Unyaan","good one","Daily Life","","Taught",""],["Tiwanyan","good thing","Daily Life","","Taught",""],["Tibonyan","good matter / good talk","Daily Life","Also a person's name","Taught",""],["Asun a?","Have you forgotten?","Sentences","","Taught",""],["Dicha","forget","Daily Life","","Taught",""],["Dilii","leave it","Daily Life","","Taught",""],["Licha","leave","Daily Life","","Taught",""],["Nchal","my husband","Family","","Taught",""],["Ntakpopuan","motivation","Daily Life","","Taught",""],["Ngna baa?","What did I do?","Sentences","","Taught",""],["Ngna men","what do I do","Sentences","","Taught",""],["Lisibil","insult","Daily Life","","Taught",""],["Limobunl","word","Daily Life","Bible spelling: limɔboln","Taught",""],["Nyun","time","Daily Life","","Taught",""],["Uwumbor Atuun","God's Angel","Bible","Taught by Nignantoni","Taught",""],["Kinimbogn","devil","Bible","Taught by Nignantoni; Bible form: kinimbɔŋ","Taught",""],["Nteetsakpin","a big forest","Bible","Taught by Nignantoni; Bible form: nteersakpiin","Taught",""],["Aajapuan","your son","Bible","Taught by Nignantoni; Bible form: aajapɔɔn","Taught",""],["Gnitakpal","stones","Bible","Taught by Nignantoni; singular: Litakpal = stone. Bible form: ŋitakpal","Taught",""],["Tijikaar","food","Bible","Taught by Nignantoni; variant of Tijikar","Taught",""],["Unii / Unul","person","Bible","Taught by Nignantoni; Bible form: unii","Taught",""],["Limofal","nose / life","Bible","Taught by Nignantoni; both meanings: nose, and life. Bible form: limɔfal","Taught",""],["Mob","end","Bible","Taught by Nignantoni; Bible form: mɔb","Taught",""],["Lik","look","Bible","Taught by Nignantoni","Taught",""],["Joo","holding","Bible","Taught by Nignantoni","Taught",""],["Pak","respect","Bible","Taught by Nignantoni","Taught",""],["Ligongoln / Liganganl","drum","Bible","Taught by Nignantoni","Taught",""],["Nmaal","family","Bible","Taught by Nignantoni; Bible form: aamaal = your family","Taught",""],["Aamaal","your family","Bible","Taught by Nignantoni; Nmaal = family","Taught",""],["Aayaabil","your son's child / grandchild","Bible","Taught by Nignantoni","Taught",""],["Ponn","new","Bible","Taught by Nignantoni; Bible form: ponn","Taught",""],["Ubor","King","Bible","Taught by Nignantoni; Bible form: ubɔr","Taught",""],["Aachal","your husband","Bible","Taught by Nignantoni; Nchal = my husband","Taught",""],["Aanileekoo","the chosen one","Bible","Taught by Nignantoni; example: Uwumbor aanileekoo Kristo = God's chosen one, Christ","Taught",""],["Lipuul","stomach / pregnancy","Bible","Taught by Nignantoni; also referred to as pregnancy: aakpa lipuul = you are pregnant","Taught",""],["Aafuur","you rested","Bible","Taught by Nignantoni","Taught",""],["Uninyaan","a good person","Bible","Taught by Nignantoni","Taught",""],["Inimoon / Inimuaan","shy / shyness","Bible","Taught by Nignantoni; Bible form: inimɔɔn","Taught",""],["Tibor","talk","Bible","Taught by Nignantoni; Bible form: tibɔr","Taught",""],["Bui / Lein","said","Bible","Taught by Nignantoni","Taught",""],["Aatign","your land","Bible","Taught by Nignantoni; Bible form: aatiŋ (gn = ŋ)","Taught",""],["Gnun","head","Bible","Taught by Nignantoni; Bible form: ŋun (gn = ŋ)","Taught",""],["Muk","worried","Bible","Taught by Nignantoni","Taught",""],["Kaal","sit","Bible","Taught by Nignantoni","Taught",""],["Yidaan","head / leader","Bible","Taught by Nignantoni; Uyidaan = headmaster, head of state","Taught",""],["Aanib","your people","Bible","Taught by Nignantoni","Taught",""],["Koo","entered","Bible","Taught by Nignantoni","Taught",""],["Gnaan","that","Bible","Taught by Nignantoni; example: aanib gnaan = that your people (those people of yours)","Taught",""],["Doon","lay down","Bible","Taught by Nignantoni","Taught",""],["Ipiin","gift","Bible","Taught by Nignantoni","Taught",""],["Salmaa","gold","Bible","Taught by Nignantoni","Taught",""],["Tulalee / Tubalee","perfume","Bible","Taught by Nignantoni","Taught",""],["Nsan","path","Bible","Taught by Nignantoni","Taught",""],["Kun","went home","Bible","Taught by Nignantoni","Taught",""],["Linuul","yam","Daily Life","Source: Wikipedia","Online",""],["Chapiln","forgive","Daily Life","Source: Wikipedia","Online",""],["Da","buy","Daily Life","Source: Wikipedia","Online",""],["Kpe","add","Daily Life","Source: Wikipedia","Online",""],["Falaa","suffering","Daily Life","Source: Wikipedia","Online",""],["Gaa","take","Daily Life","Source: Wikipedia","Online",""],["Gbi","dig","Daily Life","Source: Wikipedia","Online",""],["Haali","even","Daily Life","Source: Wikipedia","Online",""],["Ipii","sheep (plural)","Animals","Plural; taught singular: Upi. Source: Wikipedia","Online",""],["Kijuk","knife","Daily Life","Source: Wikipedia","Online",""],["Kiyiik","calabash","Daily Life","Source: Wikipedia","Online",""],["Lafee","health","Daily Life","Source: Wikipedia","Online",""],["Limual","river","Nature","Source: Wikipedia","Online",""],["Ngaan / Ŋaan","cook / boil","Daily Life","Source: Wikipedia","Online",""],["Lijol","mountain / plateau / highland","Nature","Source: Wikipedia","Online",""],["Mok / Mɔk","show / teach","School","Source: Wikipedia","Online",""],["Ipaar","benefit / profit","Daily Life","Source: Wikipedia","Online",""],["Kisaak","farm","Daily Life","Source: Wikipedia","Online",""],["Litakpaal","stone / rock","Nature","Source: Wikipedia","Online",""],["Likuul","hoe","Daily Life","Source: Wikipedia","Online",""],["Liyimbil","name","Daily Life","Source: Wikipedia","Online",""],["Nlan","song","Daily Life","Source: Wikipedia","Online",""],["Busu","tree","Nature","Source: Wikipedia","Online",""],["Nyaan","salt","Daily Life","Source: Wikipedia","Online",""],["Unil","person","People","Source: Terraverba","Online",""],["Dinimbil","eye","Body","Source: Terraverba","Online",""],["Ditafal","ear","Body","Source: Terraverba","Online",""],["Dimonfal","nose","Body","Source: Terraverba","Online",""],["Dilimbil","tongue","Body","Source: Terraverba","Online",""],["Fatiku","blood","Body","Source: Terraverba","Online",""],["Dikpabil","bone","Body","Source: Terraverba","Online",""],["Kiboko","dog","Animals","Source: Terraverba","Online",""],["Ujom","fish","Animals","Source: Terraverba","Online",""],["Ubopɔɔn","baby","People","Source: Zosha","Online",""],["Ubijabo","boy","People","Source: Zosha","Online",""],["Upiibo","girl","People","Source: Zosha","Online",""],["Saafii","key","Daily Life","Source: Zosha","Online",""],["Ji / Jin","to eat","Daily Life","Taught phrase: Ji Tijir = eat food. Source: Zosha","Online",""],["Uwumbɔr","God (Bible spelling)","Bible","Bible spelling; taught form: Uwumbor","Bible",""],["Yesu","Jesus","Bible","Confirmed by Nignantoni","Bible",""],["Kristo","Christ","Bible","","Bible",""],["Yesu Kristo","Jesus Christ","Bible","","Bible",""],["Uwumbɔr aagbaŋ","God's book / the Bible","Bible","Title of the Likpakpaln Bible","Bible",""],["Kigbaŋ","book","Bible","","Bible",""],["Binib","people","Bible","","Bible",""],["Dulnyaa","world / earth","Bible","","Bible",""],["Paacham","heaven","Bible","","Bible",""],["Uwumbɔr aanaan","God's kingdom","Bible","","Bible",""],["Tibɔnyaan","good news","Bible","","Bible",""],["Mpɔɔn","power / strength","Bible","","Bible",""],["Waadidiliib","his disciples","Bible","","Bible",""],["Kinipaak","crowd","Bible","","Bible",""],["Matiu","Matthew","Bible","Bible book name","Bible",""],["Mak","Mark","Bible","Bible book name","Bible",""],["Luk","Luke","Bible","Bible book name","Bible",""],["Jɔnn","John","Bible","Bible name","Bible",""],["Piita","Peter","Bible","","Bible",""],["Pɔɔl","Paul","Bible","","Bible",""],["Mari","Mary","Bible","","Bible",""],["Josef","Joseph","Bible","","Bible",""],["Jerusalem","Jerusalem","Bible","","Bible",""],["Galilee","Galilee","Bible","","Bible",""],["Babiloŋ","Babylon","Bible","","Bible",""],["Tite Uwumbɔr","Our Father (God)","Bible","Lord's Prayer","Bible",""],["cha saanaan dan","Thy kingdom come","Bible","Lord's Prayer","Bible",""],["Tiin timi din aawiin aajikaar","Give us today our daily bread","Bible","Lord's Prayer","Bible",""],["Cha timi aatunwanbir pinn timi","Forgive us our sins","Bible","Lord's Prayer","Bible",""],["Taa cha ti kan ntɔŋ","Lead us not into temptation","Bible","Lord's Prayer","Bible",""],["Uwumbɔr aanyoor bi bi pu","God's blessing is on them","Bible","Beatitudes (Matthew 5)","Bible",""],["Mbɔɔti / Mbo","Hello / Greetings","Greetings","A widely used everyday greeting; tone and spelling vary slightly across Konkomba communities.","Baasari","mm-BAW-tee / mm-BOH"],["N-kpakpaan, ni bu ni ki?","Good morning, how did you wake up?","Greetings","Traditional morning inquiry asking about the well-being of the household.","Baasari","n-kpah-KPAHN, nee boo nee kee"],["A bu ni ki?","How are you?","Greetings","Friendly singular check-in used in daily conversation.","Baasari","ah boo nee kee"],["M bi laafee","I am well / I am in peace","Greetings","Common response expressing good health and peace (\"laafee\").","Baasari","mm bee lah-FEH"],["Ni mɔmɔk, ti puur","Welcome to everyone","Greetings","Warm hospitality greeting when receiving guests or visitors.","Baasari","nee maw-MAWK, tee poor"],["Ni tii m pa","Thank you","Courtesy","Everyday expression of gratitude; elders are addressed respectfully.","Baasari","nee tee mm pah"],["Uwumbɔr ŋa liŋal","Thank you very much (May God bless you)","Courtesy","Deep gratitude invoking Uwumbɔr (God), widely used in formal and community settings.","Baasari","oo-woom-BAWR ngah lee-ngahl"],["Gaafara","Excuse me / Sorry","Courtesy","Polite pardon used across northern Ghana when passing or apologizing.","Baasari","gah-fah-RAH"],["Ti kan ki gbaa","We will see each other again","Courtesy","Parting phrase emphasizing continued relationship rather than a final goodbye.","Baasari","tee kahn kee gbah"],["Ba li yin aa?","What is your name?","Conversation","Direct question used when first meeting someone.","Baasari","bah lee yeen ah"],["M yin ...","My name is ...","Conversation","Replace the ellipsis with your name.","Baasari","mm yeen ..."],["M gɔr Likpakpaln","I understand Konkomba (Likpakpaln)","Conversation","Likpakpaln is the autonym of the Konkomba language.","Baasari","mm gawr lee-kpah-kpahln"],["M ban m bɔr Likpakpaln","I want to learn Konkomba","Conversation","Useful opener for learners and language-preservation apps.","Baasari","mm bahn mm bawr lee-kpah-kpahln"],["A yaab bi laafee?","Is your family well?","Community","Asking about someone’s household is a central sign of respect in Bikpakpaam culture.","Baasari","ah yahb bee lah-FEH"],["Ti laafee puur","Peace be with us all","Community","Used when opening gatherings, community meetings, and radio broadcasts.","Baasari","tee lah-FEH poor"]];
@@ -723,7 +831,20 @@ let chosenVoice=null;
 function loadVoices(){try{chosenVoice=pickVoice(speechSynthesis.getVoices());}catch(e){}}
 let voiceRepliesOn=true;
 try{voiceRepliesOn=localStorage.getItem("konkomba-voice")!=="off";}catch(e){}
-let activeUtterances=[],speechResumeTimer=null,speechSeq=0;
+let activeUtterances=[],speechResumeTimer=null,speechSeq=0,ttsPrimed=false;
+function primeTTS(){
+  if(ttsPrimed||!("speechSynthesis" in window))return;
+  ttsPrimed=true;
+  try{
+    loadVoices();
+    const u=new SpeechSynthesisUtterance(" ");
+    u.volume=0;u.rate=1;
+    if(chosenVoice){u.voice=chosenVoice;u.lang=chosenVoice.lang||"en-US";}else u.lang="en-US";
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+document.addEventListener("pointerdown",primeTTS,{once:true});
+document.addEventListener("keydown",primeTTS,{once:true});
 function setChatHint(t){const h=$("chatHint");if(h)h.textContent=t;}
 function stopSpeechResume(){if(speechResumeTimer){clearInterval(speechResumeTimer);speechResumeTimer=null;}}
 function startSpeechResume(){
@@ -757,8 +878,9 @@ function chunkSpeech(text){
 function speak(text){
   const clean=cleanSpeechText(text);
   if(!clean)return;
-  if(!("speechSynthesis" in window)){setChatHint("Voice is not supported in this browser. Try Chrome.");return;}
+  if(!("speechSynthesis" in window)){setChatHint("Voice playback is not supported in this browser.");return;}
   const seq=++speechSeq;
+  primeTTS();
   loadVoices();
   const wasSpeaking=!!(speechSynthesis.speaking||speechSynthesis.pending);
   if(wasSpeaking){try{speechSynthesis.cancel();}catch(e){}}
@@ -797,7 +919,6 @@ function speak(text){
 }
 function updateVoiceToggle(){
   const b=$("voiceToggle");if(!b)return;
-  b.classList.toggle("off",!voiceRepliesOn);
   b.setAttribute("aria-pressed",voiceRepliesOn?"true":"false");
   b.setAttribute("aria-label",voiceRepliesOn?"Voice replies on":"Voice replies off");
 }
@@ -812,12 +933,13 @@ $("voiceToggle").onclick=()=>{
   }else{
     speechSeq++;activeUtterances=[];stopSpeechResume();
     try{speechSynthesis.cancel();}catch(e){}
-    setChatHint("Voice replies off. Listen buttons still work.");
+    setChatHint("Voice replies off.");
   }
 };
 if("speechSynthesis" in window){loadVoices();if(typeof speechSynthesis.addEventListener==="function")speechSynthesis.addEventListener("voiceschanged",loadVoices);else speechSynthesis.onvoiceschanged=loadVoices;}
 /* Navigation: Chat home alone; everything else grouped under Tools */
 function showView(name){
+  closeDrawer();
   document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id==="view-"+name));
   const nav=name==="chat"?"chat":"tools";
   document.querySelectorAll(".navbtn").forEach(t=>{t.classList.toggle("active",t.dataset.nav===nav);if(t.dataset.nav===nav)t.setAttribute("aria-current","page");else t.removeAttribute("aria-current");});
@@ -826,17 +948,70 @@ function showView(name){
 document.querySelectorAll(".navbtn").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.nav)));
 document.querySelectorAll("[data-open]").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.open)));
 document.querySelectorAll("[data-back]").forEach(b=>b.addEventListener("click",()=>showView("tools")));
+/* Drawer, theme, PWA install */
+function openDrawer(){
+  $("drawer").classList.add("open");$("drawer").setAttribute("aria-hidden","false");$("drawer").removeAttribute("inert");
+  const sc=$("drawerScrim");sc.hidden=false;requestAnimationFrame(()=>sc.classList.add("open"));
+  $("menuBtn").setAttribute("aria-expanded","true");
+}
+function closeDrawer(){
+  const d=$("drawer");if(!d)return;
+  d.classList.remove("open");d.setAttribute("aria-hidden","true");d.setAttribute("inert","");
+  const sc=$("drawerScrim");sc.classList.remove("open");setTimeout(()=>{if(!d.classList.contains("open"))sc.hidden=true;},220);
+  const mb=$("menuBtn");if(mb)mb.setAttribute("aria-expanded","false");
+}
+$("menuBtn").onclick=openDrawer;
+$("drawerClose").onclick=closeDrawer;
+$("drawerScrim").onclick=closeDrawer;
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeDrawer();});
+function applyTheme(choice){
+  const dark=choice==="dark"||(choice==="auto"&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);
+  document.documentElement.dataset.theme=dark?"dark":"light";
+  document.documentElement.dataset.themeChoice=choice;
+  try{localStorage.setItem("konkomba-theme",choice);}catch(e){}
+  const tc=$("themeColor");if(tc)tc.setAttribute("content",dark?"#07030d":"#ffffff");
+  document.querySelectorAll("[data-theme-choice]").forEach(b=>b.classList.toggle("active",b.dataset.themeChoice===choice));
+}
+document.querySelectorAll("[data-theme-choice]").forEach(b=>b.onclick=()=>applyTheme(b.dataset.themeChoice));
+applyTheme(document.documentElement.dataset.themeChoice||"auto");
+if(window.matchMedia)matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{
+  if((document.documentElement.dataset.themeChoice||"auto")==="auto")applyTheme("auto");
+});
+let deferredInstall=null;
+window.addEventListener("beforeinstallprompt",e=>{
+  e.preventDefault();deferredInstall=e;$("installBtn").hidden=false;
+});
+$("installBtn").onclick=async()=>{
+  if(!deferredInstall)return;
+  deferredInstall.prompt();
+  try{await deferredInstall.userChoice;}catch(e){}
+  deferredInstall=null;$("installBtn").hidden=true;closeDrawer();
+};
+(function(){
+  const ua=navigator.userAgent||"";
+  const isIOS=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+  const standalone=window.matchMedia&&matchMedia("(display-mode: standalone)").matches||navigator.standalone;
+  if(isIOS&&!standalone){
+    const h=$("installHint");h.hidden=false;
+    h.textContent="Install on iPhone/iPad: tap Share, then Add to Home Screen.";
+  }
+  if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
+    window.addEventListener("load",()=>{navigator.serviceWorker.register("/sw.js").catch(()=>{});});
+  }
+})();
 /* Backend status */
 async function checkHealth(){
   try{
     const h=await api("/api/health");
-    $("statusDot").className="dot ok";$("railDot").className="dot ok";
+    $("statusDot").className="dot ok";
     $("statusText").textContent="Connected";
+    const ds=$("drawerStatus");if(ds)ds.textContent="Connected";
     if(h&&typeof h.authConfigured==="boolean")authUnavailable=!h.authConfigured;
     return h;
   }catch(err){
-    $("statusDot").className="dot off";$("railDot").className="dot off";
+    $("statusDot").className="dot off";
     $("statusText").textContent="Offline";
+    const ds=$("drawerStatus");if(ds)ds.textContent="Offline";
     return null;
   }
 }
@@ -853,21 +1028,30 @@ $("backendSave").onclick=async()=>{
 };
 /* Chat */
 const history=[];
+function showEmptyState(){
+  $("chatbox").innerHTML='<div class="empty" id="emptyState"><img src="/logo.svg" alt="" width="64" height="64"><h2>Adoon.</h2><p>Ask me in Likpakpaln or English. I will teach you, correct you gently, and speak the words aloud.</p></div>';
+}
 function addMsg(text,who,opts){
   if(who==="ai")text=cleanReply(text);
+  const empty=$("emptyState");if(empty)empty.remove();
   const d=document.createElement("div");d.className="msg "+who;
-  d.innerHTML=esc(text)+(who==="ai"?'<div class="meta"><button class="mini listenBtn" type="button">Listen</button><button class="mini copyBtn" type="button">Copy</button></div>':"");
-  if(who==="ai"){
+  d.innerHTML=esc(text)+(who==="ai"&&text?'<div class="meta"><button class="mini icononly listenBtn" type="button" aria-label="Listen" title="Listen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg></button><button class="mini icononly copyBtn" type="button" aria-label="Copy" title="Copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button></div>':"");
+  if(who==="ai"&&text){
+    document.querySelectorAll(".msg.ai.latest").forEach(m=>m.classList.remove("latest"));
+    d.classList.add("latest");
+    d.addEventListener("click",e=>{if(!e.target.closest("button"))d.classList.toggle("show-actions");});
     d.querySelector(".listenBtn").onclick=()=>speak(text);
-    d.querySelector(".copyBtn").onclick=e=>{if(navigator.clipboard)navigator.clipboard.writeText(text);e.target.textContent="Copied";setTimeout(()=>e.target.textContent="Copy",1400);};
+    d.querySelector(".copyBtn").onclick=e=>{
+      if(navigator.clipboard)navigator.clipboard.writeText(text);
+      const b=e.currentTarget;b.setAttribute("aria-label","Copied");b.title="Copied";
+      setTimeout(()=>{b.setAttribute("aria-label","Copy");b.title="Copy";},1400);
+    };
   }
   $("chatbox").appendChild(d);$("chatbox").scrollTop=$("chatbox").scrollHeight;
   if(who==="ai"&&opts&&opts.speak&&voiceRepliesOn&&text)speak(text);
   return d;
 }
-addMsg("Adoon. Welcome to Konkomba AI. Ask me in Likpakpaln or English.","ai");
-const SUGGEST=["Adoon","How do you say thank you?","Ni bi men?","Teach me numbers","Teach me family","Quiz me","Uwumbor"];
-SUGGEST.forEach(s=>{const c=document.createElement("button");c.className="chip";c.type="button";c.textContent=s;c.onclick=()=>{$("chatInput").value=s;sendChat();};$("suggestions").appendChild(c);});
+showEmptyState();
 async function sendChat(){
   const text=$("chatInput").value.trim();if(!text)return;
   $("chatInput").value="";$("chatInput").style.height="auto";addMsg(text,"me");history.push({role:"user",content:text});
@@ -947,30 +1131,34 @@ function accountsConnectingMsg(){
 }
 
 function updateAuthUI(){
-  const btn=$("authBtn");
+  const mb=$("menuBtn");
   if(currentUser){
     const name=profileName(currentUser);
-    btn.innerHTML='<span class="avatar" aria-hidden="true">'+esc(initialsOf(name))+'</span><span class="uname">'+esc(name)+'</span>';
-    btn.setAttribute("aria-label","Account: "+name);
-    btn.title=name;
+    if(mb){mb.innerHTML='<span class="avatar" aria-hidden="true">'+esc(initialsOf(name))+'</span>';mb.setAttribute("aria-label","Menu, signed in as "+name);}
+    $("drawerAvatar").textContent=initialsOf(name);
+    $("drawerName").textContent=name;
+    $("drawerEmail").textContent=currentUser.email||"Signed in";
+    $("drawerSignIn").hidden=true;
+    $("drawerSignOut").hidden=false;
     $("accountAvatar").textContent=initialsOf(name);
     $("accountName").textContent=name;
     $("accountEmail").textContent=currentUser.email||"Signed in";
     $("accountSignInBtn").hidden=true;
     $("accountSignOutBtn").hidden=false;
     $("accountNewChatBtn").hidden=false;
-    $("newChatBtn").hidden=false;
   }else{
-    btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg><span>Sign in</span>';
-    btn.setAttribute("aria-label","Sign in");
-    btn.title="Sign in";
+    if(mb){mb.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';mb.setAttribute("aria-label","Menu");}
+    $("drawerAvatar").textContent="G";
+    $("drawerName").textContent="Guest";
+    $("drawerEmail").textContent="Chat as guest, or sign in to save chats.";
+    $("drawerSignIn").hidden=false;
+    $("drawerSignOut").hidden=true;
     $("accountAvatar").textContent="G";
     $("accountName").textContent="Guest";
     $("accountEmail").textContent="Chat as guest, or sign in to save your conversations.";
     $("accountSignInBtn").hidden=false;
     $("accountSignOutBtn").hidden=true;
     $("accountNewChatBtn").hidden=true;
-    $("newChatBtn").hidden=true;
   }
 }
 
@@ -1104,7 +1292,7 @@ async function handleSignOut(){
 function renderConversation(messages){
   $("chatbox").innerHTML="";
   if(!messages.length){
-    addMsg("Adoon. Welcome to Konkomba AI. Ask me in Likpakpaln or English.","ai");
+    showEmptyState();
     return;
   }
   for(const m of messages){
@@ -1225,7 +1413,9 @@ async function initAuth(){
   }
   if(resetToken)openAuth("reset");
 }
-$("authBtn").onclick=()=>{if(currentUser)showView("settings");else openAuth("login");};
+$("drawerSignIn").onclick=()=>{closeDrawer();openAuth("login");};
+$("drawerSignOut").onclick=()=>{closeDrawer();handleSignOut();};
+$("drawerNewChat").onclick=()=>{closeDrawer();startNewChat();};
 $("accountSignInBtn").onclick=()=>openAuth("login");
 $("accountSignOutBtn").onclick=handleSignOut;
 $("accountNewChatBtn").onclick=startNewChat;
@@ -1244,7 +1434,14 @@ initAuth();
 /* Mic */
 function startMic(lang,triedFallback){
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(!SR){setChatHint("Microphone speech is not supported here. Open this page in Chrome and allow the microphone.");return;}
+  if(!SR){
+    const ua=navigator.userAgent||"";
+    const isIOS=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+    setChatHint(isIOS
+      ?"Voice typing is not available in this browser on iOS. Tap the message box and use the microphone on your keyboard. Listen still speaks replies aloud."
+      :"Voice typing needs Chrome or Edge on desktop/Android. You can still type, and Listen speaks replies aloud.");
+    return;
+  }
   const rec=new SR();rec.lang=lang;rec.interimResults=true;rec.maxAlternatives=1;
   let fatal=false,retrying=false;
   $("micBtn").classList.add("live");setChatHint("Listening... speak now.");
@@ -1260,7 +1457,7 @@ function startMic(lang,triedFallback){
     }
     fatal=true;
     if(err==="not-allowed"||err==="service-not-allowed"){
-      setChatHint("Microphone permission was blocked. Allow microphone for this site in Chrome settings, then tap the mic again.");
+      setChatHint("Microphone permission was blocked. Allow microphone for this site in your browser settings, then tap the mic again.");
     }else if(err==="no-speech"){
       setChatHint("I did not hear anything. Tap the mic and speak close to the phone.");
     }else if(err==="audio-capture"){
