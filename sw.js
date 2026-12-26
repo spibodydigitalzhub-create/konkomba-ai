@@ -1,6 +1,6 @@
 "use strict";
 /* Konkomba AI service worker: app shell offline, API always network. */
-const CACHE = "konkomba-ai-v2";
+const CACHE = "konkomba-ai-v3";
 const SHELL = [
   "/",
   "/index.html",
@@ -35,14 +35,19 @@ self.addEventListener("fetch", (event) => {
     event.respondWith(
       fetch(req)
         .then((res) => {
-          const copy = res.clone();
-          caches.open(CACHE).then((cache) => cache.put("/index.html", copy));
+          // Only a good response may replace the cached shell, and only
+          // for our own origin: an error page must not poison offline use.
+          if (res.ok && url.origin === self.location.origin) {
+            const copy = res.clone();
+            caches.open(CACHE).then((cache) => cache.put("/index.html", copy));
+          }
           return res;
         })
         .catch(() => caches.match("/index.html"))
     );
     return;
   }
+  if (!SHELL.includes(url.pathname)) return;
   event.respondWith(
     caches.match(req).then((hit) => hit || fetch(req).then((res) => {
       if (res.ok && url.origin === self.location.origin) {
