@@ -2,7 +2,7 @@
 
 **Chat, translate and learn Likpakpaln (Konkomba) by text or voice.**
 A complete product in one deploy: a static frontend plus a Go API backend,
-hosted together on Vercel. No npm, no Vite, no build step.
+hosted together on Vercel.
 
 Built by **Nignantoni Nathaniel Ntefuni** (Juashei, under Bimbilla, Ghana),
 founder of Spibody Digitalz Hub. Slogan: *Building from scratch.*
