@@ -1,15 +1,15 @@
-# Konkomba AI — Likpakpaln Voice AI
+# Konkomba AI — Assistant and Likpakpaln Tutor
 
-**Chat, translate and learn Likpakpaln (Konkomba) by text or voice.**
+**A general AI assistant and Konkomba tutor in one: chat, write, plan, code, grow a business, and learn Likpakpaln (Konkomba) by text or voice.**
 A complete product in one deploy: a static frontend plus a Go API backend,
-hosted together on Vercel.
+hosted together on Vercel. No npm, no Vite, no build step.
 
 Built by **Nignantoni Nathaniel Ntefuni** (Juashei, under Bimbilla, Ghana),
 founder of Spibody Digitalz Hub. Slogan: *Building from scratch.*
 
 ## What is inside
 
-- **Chat** — clean, minimal, full-screen chat in Likpakpaln or English
+- **Chat** — clean, minimal, full-screen general assistant chat (writing, planning, school, coding, business help, memory of the conversation) plus Likpakpaln or English tutoring
   with microphone input and phonetic voice replies. Everything else
   (tools, account, voice and theme settings, install) lives in the
   slide-in menu drawer, so the chat itself stays uncluttered.
@@ -42,11 +42,11 @@ founder of Spibody Digitalz Hub. Slogan: *Building from scratch.*
   function). Dependencies are only `pgx` (Postgres) and `bcrypt`,
   locked in `go.mod` / `go.sum`.
 
-## The dictionary: 935 entries, honest sources
+## The dictionary: 958 entries, honest sources
 
 | Source | Count | Meaning |
 |---|---|---|
-| Taught | 214 | Taught directly by Nignantoni, a native speaker. The authority. |
+| Taught | 237 | Taught directly by Nignantoni, a native speaker. The authority. |
 | Bible | 669 | Likpakpaln Bible vocabulary, credited below. |
 | Online | 37 | Credited public sources, listed below. |
 | Baasari | 15 | A different dialect. Always labelled, never mixed silently. |
@@ -156,7 +156,7 @@ store.
 
 ## Honest limits
 
-This is a dictionary-fenced tutor, not a fluent native speaker. With a
+For Likpakpaln this is a dictionary-fenced tutor, not a fluent native speaker. For general tasks it is a capable assistant; it cannot browse live, send messages, or act outside the chat, and says so honestly. With a
 Gemini key it converses naturally but is instructed to use only
 dictionary words and admit unknowns; a model can still err, and
 Nignantoni's ear remains the check. Pronunciation respelling is
