@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Konkomba AI — Assistant and Likpakpaln Tutor</title>
+<title>Konkomba AI — Likpakpaln Tutor</title>
 <meta name="description" content="Chat, translate and learn Likpakpaln (Konkomba).">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" id="themeColor" content="#07030d">
@@ -334,7 +334,7 @@ section.view.sheet .page,section.view.sheet .panel{height:100%;min-height:0;widt
 <div class="composerwrap">
 <div class="composer">
 <button class="mic" id="micBtn" type="button" aria-label="Speak"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 19v3"/></svg></button>
-<textarea id="chatInput" rows="1" aria-label="Message Konkomba AI" placeholder="Message Konkomba AI"></textarea>
+<textarea id="chatInput" rows="1" aria-label="Message Konkomba AI" placeholder="Ask a Likpakpaln word, or say: Teach me greetings"></textarea>
 <button class="send" id="sendBtn" type="button" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 </div>
 <div class="hint" id="chatHint" role="status" aria-live="polite"></div>
@@ -347,9 +347,6 @@ section.view.sheet .page,section.view.sheet .panel{height:100%;min-height:0;widt
 <p class="lede">Chat stays clean and alone. Everything else lives here.</p>
 <div class="group"><h3>Learn</h3><div class="toolgrid">
 <button class="tool" data-open="translator" type="button"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg></span><span><b>Translator</b><span>English and Likpakpaln, dictionary-true. Unknown words are never invented.</span></span><span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></button>
-</div></div>
-<div class="group"><h3>Build</h3><div class="toolgrid">
-<button class="tool" data-open="api" type="button"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg></span><span><b>API Explorer</b><span>Live Go backend endpoints. Run real requests and see JSON.</span></span><span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></button>
 </div></div>
 <div class="group"><h3>App</h3><div class="toolgrid">
 <button class="tool" data-open="settings" type="button"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2Z"/></svg></span><span><b>Settings</b><span>Backend connection and status. No API key ever goes here.</span></span><span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></button>
@@ -381,13 +378,6 @@ section.view.sheet .page,section.view.sheet .panel{height:100%;min-height:0;widt
 </div></section>
 
 
-<section class="view sheet" id="view-api" role="dialog" aria-modal="true" aria-label="API Explorer"><div class="panel">
-<div class="panelhead"><button class="back" data-back type="button" aria-label="Back to chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg></button><div><h2>API Explorer</h2><p class="sub">Live Go backend endpoints. Tap Try it to run a real request.</p></div><div class="headmeta">REST JSON</div></div>
-<div class="apigrid">
-<div class="endpoints" id="endpoints"></div>
-<div class="resp"><h3>Response</h3><pre id="apiOut">No request yet. Try GET /api/health.</pre></div>
-</div>
-</div></section>
 
 
 <section class="view sheet" id="view-settings" role="dialog" aria-modal="true" aria-label="Settings"><div class="panel">
@@ -423,7 +413,7 @@ section.view.sheet .page,section.view.sheet .panel{height:100%;min-height:0;widt
 <div class="panelscrim" id="panelScrim" hidden></div>
 <div class="scrim" id="drawerScrim" hidden></div>
 <aside class="drawer" id="drawer" aria-label="Menu" aria-hidden="true" inert>
-<div class="drawerhead"><img src="/logo.svg" alt="" width="36" height="36"><div><b>Konkomba AI</b><span>Assistant and Likpakpaln tutor</span></div><button class="iconbtn" id="drawerClose" type="button" aria-label="Close menu" style="margin-left:auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+<div class="drawerhead"><img src="/logo.svg" alt="" width="36" height="36"><div><b>Konkomba AI</b><span>Likpakpaln tutor</span></div><button class="iconbtn" id="drawerClose" type="button" aria-label="Close menu" style="margin-left:auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
 <div class="daccount"><span class="avatar" id="drawerAvatar" aria-hidden="true">G</span><div style="min-width:0"><b id="drawerName">Guest</b><span id="drawerEmail">Chat as guest, or sign in to save chats.</span></div></div>
 <button class="ditem" id="drawerSignIn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>Sign in<span class="sub2">Save chats</span></button>
 <button class="ditem" id="drawerSignOut" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>Sign out</button>
@@ -434,8 +424,6 @@ section.view.sheet .page,section.view.sheet .panel{height:100%;min-height:0;widt
 <div class="chatlist" id="chatList"><p class="dnote" id="chatListEmpty">No saved chats yet. Your chats will appear here.</p></div>
 <h4>Learn</h4>
 <button class="ditem" data-open="translator" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg>Translator</button>
-<h4>Build</h4>
-<button class="ditem" data-open="api" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>API Explorer</button>
 <button class="ditem navbtn" data-nav="tools" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>All tools</button>
 <h4>App</h4>
 <button class="ditem" data-open="settings" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></svg>Settings<span class="sub2" id="drawerStatus">Checking</span></button>
@@ -621,7 +609,7 @@ function offlineAnswer(text){
   }
   if(/^(quiz me|start quiz|quiz)$/.test(n0)){quizScore=0;quizTotal=0;return nextQuiz();}
   if(/^(help|menu|what can you do|commands)$/.test(n0))
-    return "I am your general assistant and Konkomba tutor. Try:\n- Write a professional message for me\n- Plan my day / plan my study\n- Explain this code / help me code\n- Give me a business idea\n- "+currentGreeting().lik+" / Ni bi men?\n- How do you say thank you?\n- Teach me numbers / family / school\n- Quiz me\n- Correct me: Adon";
+    return "I am Konkomba AI. I only teach and translate Likpakpaln (Konkomba). Try:\n- "+currentGreeting().lik+" / Ni bi men?\n- How do you say thank you?\n- What does Ani Litunl mean?\n- Teach me greetings / numbers / family / school\n- Quiz me\n- Correct me: Adon";
   /* Name memory */
   const nameMatch=raw.match(/^(?:my name is|i am called|call me)\s+([A-Za-z][A-Za-z' -]{0,40})[.!?]*$/i);
   if(nameMatch&&!/^(fine|happy|sad|sick|tired|hungry|sleepy|lonely|going|here|okay|ok|well)$/i.test(nameMatch[1].trim())){
@@ -633,7 +621,7 @@ function offlineAnswer(text){
   if(/what is your name|your name/.test(n0))
     return "I am Konkomba AI. Bi yin si mein? What is your name?";
   if(/who are you|what are you/.test(n0))
-    return "I am Konkomba AI, your general assistant and Konkomba tutor, built by Nignantoni Nathaniel Ntefuni. I can help with writing, planning, school, coding and business, and teach you Likpakpaln. Say help to see what I can do.";
+    return "I am Konkomba AI, your Likpakpaln tutor, built by Nignantoni Nathaniel Ntefuni. I only teach and translate Konkomba. Say help to see what I can do.";
   /* Greetings and courtesy */
   if(/\bthank you\b/.test(n))return "Ani Litunl. You are welcome.";
   if(n0==="ani litunl")return "Ani Litunl — Thank you. You are welcome.";
@@ -1812,26 +1800,6 @@ $("trBtn").onclick=async()=>{
     $("trOut").textContent=hits.length?(toLik?hits[0][0]:hits[0][1]).split("/")[0].trim():"Sorry, I don't know \""+text+"\" yet.";
   }
 };
-/* API Explorer */
-const ENDPOINTS=[
- {m:"GET",p:"/api/health",d:"Service status, entry counts, AI brain and accounts configured or not.",run:()=>api("/api/health")},
- {m:"GET",p:"/api/phrases?search=thank",d:"Search the dictionary, authority-ranked. Add source=Taught to filter.",run:()=>api("/api/phrases?search=thank")},
- {m:"GET",p:"/api/phrases?source=Baasari",d:"Only the 15 labelled Baasari dialect entries.",run:()=>api("/api/phrases?source=Baasari")},
- {m:"POST",p:"/api/chat",d:'Chat in Likpakpaln or English. Body: {"message":"Adoon"}',run:()=>api("/api/chat",{method:"POST",body:JSON.stringify({message:"Adoon"})})},
- {m:"GET",p:"/api/auth/me",d:"Who is signed in? 401 means guest. Accounts use bcrypt passwords and an HttpOnly cookie.",run:()=>authApi("/api/auth/me",{method:"GET"})},
- {m:"GET",p:"/api/conversations",d:"Your saved chats, newest first. Sign-in required; you only ever see your own chats.",run:()=>authApi("/api/conversations",{method:"GET"})},
- {m:"POST",p:"/api/translate",d:'Translate with dictionary truth. Body: {"text":"thank you","to":"likpakpaln"}',run:()=>api("/api/translate",{method:"POST",body:JSON.stringify({text:"thank you",to:"likpakpaln"})})}
-];
-ENDPOINTS.forEach(ep=>{
-  const d=document.createElement("div");d.className="ep";
-  d.innerHTML='<span class="method'+(ep.m==="POST"?" post":"")+'">'+ep.m+"</span><code>"+esc(ep.p)+"</code><p>"+esc(ep.d)+'</p><button class="btn" type="button">Try it</button>';
-  d.querySelector("button").onclick=async()=>{
-    $("apiOut").textContent="Running "+ep.m+" "+ep.p+" ...";
-    try{const data=await ep.run();$("apiOut").textContent=JSON.stringify(data,null,2).slice(0,6000);}
-    catch(err){$("apiOut").textContent="Request failed: "+err.message+"\n\nIf this page is not on the Vercel deploy, open Tools, then Settings, and paste the Vercel URL.";}
-  };
-  $("endpoints").appendChild(d);
-});
 checkHealth();
 </script>
 </body>

@@ -1,6 +1,6 @@
-# Konkomba AI — Assistant and Likpakpaln Tutor
+# Konkomba AI — Likpakpaln Tutor
 
-**A general AI assistant and Konkomba tutor in one: chat, write, plan, code, grow a business, and learn Likpakpaln (Konkomba) by text or voice.**
+**A Likpakpaln (Konkomba) tutor and translator only: learn, translate and practise Konkomba by text or voice. It does no other work.**
 A complete product in one deploy: a static frontend plus a Go API backend,
 hosted together on Vercel. No npm, no Vite, no build step.
 
@@ -9,7 +9,7 @@ founder of Spibody Digitalz Hub. Slogan: *Building from scratch.*
 
 ## What is inside
 
-- **Chat** — clean, minimal, full-screen general assistant chat (writing, planning, school, coding, business help, memory of the conversation) plus Likpakpaln or English tutoring
+- **Chat** — clean, minimal, full-screen Likpakpaln tutor chat: learn words, phrases and grammar, translate, and practise conversation in Likpakpaln or English. General requests (coding, business, planning, homework) are politely declined and redirected to learning Konkomba.
   with microphone input and phonetic voice replies. Everything else
   (tools, account, voice and theme settings, install) lives in the
   slide-in menu drawer, so the chat itself stays uncluttered.
@@ -27,7 +27,6 @@ founder of Spibody Digitalz Hub. Slogan: *Building from scratch.*
   Gemini key; free conversation uses Gemini when configured and the
   dictionary engine otherwise.
 - **Translator** — English to Likpakpaln and back, dictionary-true.
-- **API Explorer** — run live requests against the backend, see JSON.
 - **Accounts (optional)** — our own Go password backend: create
   account, sign in, forgot/reset password, and per-user chat history
   (the app opens on a fresh chat; old chats wait in the menu drawer,
