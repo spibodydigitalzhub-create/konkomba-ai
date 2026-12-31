@@ -2353,7 +2353,7 @@ func handleTranslate(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, map[string]any{"translation": "", "mode": "rule-based", "reply": unknownReply(req.Text)})
 }
 
-// Dictionary: 991 entries (239 Taught, 700 Bible, 37 Online, 15 Baasari).
+// Dictionary: 1000 entries (248 Taught, 700 Bible, 37 Online, 15 Baasari).
 // Authority ranking: Taught > Bible > Online > Baasari.
 
 var dictionary = []Entry{
@@ -2368,6 +2368,15 @@ var dictionary = []Entry{
 	{Likpakpaln: "Ngem bi", English: "I'm fine", Category: "Greetings", Note: "Variant reply to a greeting, alongside Lafe bi. Pronounced Ngehm bi, taught by Nignantoni 2026-12-31", Source: "Taught", Pronunciation: "ngehm bi"},
 	{Likpakpaln: "Ngem baa?", English: "How are you? / Are you fine?", Category: "Greetings", Note: "Taught by Nignantoni 2026-12-31", Source: "Taught", Pronunciation: "ngehm baaaa"},
 	{Likpakpaln: "Nben ke aabei", English: "I want you to learn", Category: "Sentences", Note: "Taught by Nignantoni 2026-12-31", Source: "Taught", Pronunciation: "n-ben ke aa-be-i"},
+	{Likpakpaln: "Ugmaal", English: "moon", Category: "Nature", Note: "Taught by Nignantoni 2026-12-31", Source: "Taught", Pronunciation: ""},
+	{Likpakpaln: "Moonm", English: "grow", Category: "Actions", Note: "Taught by Nignantoni 2026-12-31", Source: "Taught", Pronunciation: ""},
+	{Likpakpaln: "Kichangbek", English: "walking stick", Category: "Daily Life", Note: "Taught by Nignantoni 2026-12-31", Source: "Taught", Pronunciation: ""},
+	{Likpakpaln: "Kipapak", English: "glory", Category: "Faith", Note: "Taught by Nignantoni 2026-12-31", Source: "Taught", Pronunciation: ""},
+	{Likpakpaln: "Tibonyaan", English: "gospel", Category: "Faith", Note: "Taught by Nignantoni 2026-12-31", Source: "Taught", Pronunciation: ""},
+	{Likpakpaln: "Kijork", English: "foolishness", Category: "Daily Life", Note: "Taught by Nignantoni 2026-12-31", Source: "Taught", Pronunciation: ""},
+	{Likpakpaln: "iinyamoen", English: "lies", Category: "Daily Life", Note: "Taught by Nignantoni 2026-12-31", Source: "Taught", Pronunciation: ""},
+	{Likpakpaln: "Ageen aa", English: "Have you slept?", Category: "Greetings", Note: "Taught by Nignantoni 2026-12-31", Source: "Taught", Pronunciation: ""},
+	{Likpakpaln: "Liniwanbil", English: "ugly person", Category: "People", Note: "Taught by Nignantoni 2026-12-31", Source: "Taught", Pronunciation: ""},
 	{Likpakpaln: "Ubɔr", English: "king", Category: "People", Note: "Bible candidate confirmed by Nignantoni 2026-12-31; Konkomba Bible Uwumbor aagban, Wycliffe 2014", Source: "Bible", Pronunciation: ""},
 	{Likpakpaln: "buŋɔb", English: "boat", Category: "Daily Life", Note: "Bible candidate confirmed by Nignantoni 2026-12-31; Konkomba Bible Uwumbor aagban, Wycliffe 2014", Source: "Bible", Pronunciation: ""},
 	{Likpakpaln: "kinimbɔŋ", English: "devil / tempter", Category: "Faith", Note: "Bible candidate confirmed by Nignantoni 2026-12-31; Konkomba Bible Uwumbor aagban, Wycliffe 2014", Source: "Bible", Pronunciation: ""},
