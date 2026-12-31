@@ -2353,7 +2353,7 @@ func handleTranslate(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, map[string]any{"translation": "", "mode": "rule-based", "reply": unknownReply(req.Text)})
 }
 
-// Dictionary: 981 entries (239 Taught, 690 Bible, 37 Online, 15 Baasari).
+// Dictionary: 991 entries (239 Taught, 700 Bible, 37 Online, 15 Baasari).
 // Authority ranking: Taught > Bible > Online > Baasari.
 
 var dictionary = []Entry{
@@ -2389,6 +2389,16 @@ var dictionary = []Entry{
 	{Likpakpaln: "mpakm", English: "glory", Category: "Faith", Note: "Bible candidate confirmed by Nignantoni 2026-12-31; Konkomba Bible Uwumbor aagban, Wycliffe 2014", Source: "Bible", Pronunciation: ""},
 	{Likpakpaln: "libɔrjal", English: "throne", Category: "Daily Life", Note: "Bible candidate confirmed by Nignantoni 2026-12-31; Konkomba Bible Uwumbor aagban, Wycliffe 2014", Source: "Bible", Pronunciation: ""},
 	{Likpakpaln: "njim", English: "feast", Category: "Daily Life", Note: "Bible candidate confirmed by Nignantoni 2026-12-31; Konkomba Bible Uwumbor aagban, Wycliffe 2014", Source: "Bible", Pronunciation: ""},
+	{Likpakpaln: "mooni", English: "preach / proclaim", Category: "Faith", Note: "Bible candidate confirmed by Nignantoni 2026-12-31; Konkomba Bible Uwumbor aagban, Wycliffe 2014", Source: "Bible", Pronunciation: ""},
+	{Likpakpaln: "gaal", English: "collect tax / money", Category: "Actions", Note: "Bible candidate confirmed by Nignantoni 2026-12-31; Konkomba Bible Uwumbor aagban, Wycliffe 2014", Source: "Bible", Pronunciation: ""},
+	{Likpakpaln: "mmeen", English: "prayer", Category: "Faith", Note: "Bible candidate confirmed by Nignantoni 2026-12-31; Konkomba Bible Uwumbor aagban, Wycliffe 2014", Source: "Bible", Pronunciation: ""},
+	{Likpakpaln: "ŋeer", English: "be worthy / deserve", Category: "Actions", Note: "Bible candidate confirmed by Nignantoni 2026-12-31; Konkomba Bible Uwumbor aagban, Wycliffe 2014", Source: "Bible", Pronunciation: ""},
+	{Likpakpaln: "see", English: "burn / light a lamp", Category: "Actions", Note: "Bible candidate confirmed by Nignantoni 2026-12-31; Konkomba Bible Uwumbor aagban, Wycliffe 2014", Source: "Bible", Pronunciation: ""},
+	{Likpakpaln: "bibum", English: "sick people / the ill", Category: "People", Note: "Bible candidate confirmed by Nignantoni 2026-12-31; Konkomba Bible Uwumbor aagban, Wycliffe 2014", Source: "Bible", Pronunciation: ""},
+	{Likpakpaln: "kibuŋ", English: "wind / storm", Category: "Nature", Note: "Bible candidate confirmed by Nignantoni 2026-12-31; Konkomba Bible Uwumbor aagban, Wycliffe 2014", Source: "Bible", Pronunciation: ""},
+	{Likpakpaln: "kpiir", English: "reveal / confess", Category: "Actions", Note: "Bible candidate confirmed by Nignantoni 2026-12-31; Konkomba Bible Uwumbor aagban, Wycliffe 2014", Source: "Bible", Pronunciation: ""},
+	{Likpakpaln: "ilahn", English: "psalm / song", Category: "Faith", Note: "Bible candidate confirmed by Nignantoni 2026-12-31; Konkomba Bible Uwumbor aagban, Wycliffe 2014", Source: "Bible", Pronunciation: ""},
+	{Likpakpaln: "yeh", English: "belong to / inherit / own", Category: "Actions", Note: "Bible candidate confirmed by Nignantoni 2026-12-31; Konkomba Bible Uwumbor aagban, Wycliffe 2014", Source: "Bible", Pronunciation: ""},
 	{Likpakpaln: "A puaa?", English: "Are you fine? / Are you okay?", Category: "Greetings", Note: "", Source: "Taught", Pronunciation: ""},
 	{Likpakpaln: "Ni bi men / Awuin bi men", English: "How are you?", Category: "Greetings", Note: "Awuin = your body (A-wu-in). Literally: how is your body?", Source: "Taught", Pronunciation: ""},
 	{Likpakpaln: "Ni soor", English: "it's better", Category: "Greetings", Note: "Reply when asked Ni bi men (how are you)", Source: "Taught", Pronunciation: "nee sohr"},
