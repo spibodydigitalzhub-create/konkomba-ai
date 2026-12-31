@@ -2353,7 +2353,7 @@ func handleTranslate(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, map[string]any{"translation": "", "mode": "rule-based", "reply": unknownReply(req.Text)})
 }
 
-// Dictionary: 958 entries (237 Taught, 669 Bible, 37 Online, 15 Baasari).
+// Dictionary: 959 entries (238 Taught, 669 Bible, 37 Online, 15 Baasari).
 // Authority ranking: Taught > Bible > Online > Baasari.
 
 var dictionary = []Entry{
@@ -2365,7 +2365,8 @@ var dictionary = []Entry{
 	{Likpakpaln: "Ngen jo mi", English: "I am feeling sleepy", Category: "Greetings", Note: "", Source: "Taught", Pronunciation: ""},
 	{Likpakpaln: "Lafe bi", English: "There is health / I am fine", Category: "Greetings", Note: "Reply to a greeting", Source: "Taught", Pronunciation: ""},
 	{Likpakpaln: "Ngen bi", English: "I'm fine", Category: "Greetings", Note: "Variant reply to a greeting, alongside Lafe bi", Source: "Taught", Pronunciation: ""},
-	{Likpakpaln: "Ngem bi", English: "I'm fine", Category: "Greetings", Note: "Variant reply to a greeting, alongside Lafe bi", Source: "Taught", Pronunciation: ""},
+	{Likpakpaln: "Ngem bi", English: "I'm fine", Category: "Greetings", Note: "Variant reply to a greeting, alongside Lafe bi. Pronounced Ngehm bi, taught by Nignantoni 2026-12-31", Source: "Taught", Pronunciation: "ngehm bi"},
+	{Likpakpaln: "Ngem baa?", English: "How are you? / Are you fine?", Category: "Greetings", Note: "Taught by Nignantoni 2026-12-31", Source: "Taught", Pronunciation: "ngehm baaaa"},
 	{Likpakpaln: "A puaa?", English: "Are you fine? / Are you okay?", Category: "Greetings", Note: "", Source: "Taught", Pronunciation: ""},
 	{Likpakpaln: "Ni bi men / Awuin bi men", English: "How are you?", Category: "Greetings", Note: "Awuin = your body (A-wu-in). Literally: how is your body?", Source: "Taught", Pronunciation: ""},
 	{Likpakpaln: "Ni soor", English: "it's better", Category: "Greetings", Note: "Reply when asked Ni bi men (how are you)", Source: "Taught", Pronunciation: "nee sohr"},
