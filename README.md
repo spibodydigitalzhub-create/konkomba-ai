@@ -91,8 +91,8 @@ works either way.
 ```text
 GET  /api/health
 GET  /api/phrases?source=Taught&search=thank
-POST /api/chat       {"message":"Adoon"}
-POST /api/chat       {"messages":[{"role":"user","content":"Adoon"}]}
+POST /api/chat       {"message":"Aadoon"}
+POST /api/chat       {"messages":[{"role":"user","content":"Aadoon"}]}
 POST /api/translate  {"text":"thank you","to":"likpakpaln"}
 POST /api/auth/signup {"name":"...","email":"...","password":"..."}
 POST /api/auth/login  {"email":"...","password":"..."}
@@ -122,7 +122,7 @@ minute per IP, stricter (10 per 15 minutes) on account endpoints.
 ```bash
 curl -X POST https://YOUR-PROJECT.vercel.app/api/chat \
   -H "Content-Type: application/json" \
-  -d '{"message":"Adoon"}'
+  -d '{"message":"Aadoon"}'
 ```
 
 ## Run the backend tests
