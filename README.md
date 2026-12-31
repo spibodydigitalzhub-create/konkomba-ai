@@ -41,12 +41,12 @@ founder of Spibody Digitalz Hub. Slogan: *Building from scratch.*
   function). Dependencies are only `pgx` (Postgres) and `bcrypt`,
   locked in `go.mod` / `go.sum`.
 
-## The dictionary: 960 entries, honest sources
+## The dictionary: 970 entries, honest sources
 
 | Source | Count | Meaning |
 |---|---|---|
 | Taught | 239 | Taught directly by Nignantoni, a native speaker. The authority. |
-| Bible | 669 | Likpakpaln Bible vocabulary, credited below. |
+| Bible | 679 | Likpakpaln Bible vocabulary, credited below. |
 | Online | 37 | Credited public sources, listed below. |
 | Baasari | 15 | A different dialect. Always labelled, never mixed silently. |
 
